@@ -6,15 +6,8 @@ const nextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  reactCompiler: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // reactCompiler disabled: Turbopack cannot spawn babel child processes in sandbox
+  // reactCompiler: true,
 };
 
 export default nextConfig;
