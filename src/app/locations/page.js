@@ -30,7 +30,7 @@ export const metadata = {
     "vape shop near me hyderabad",
   ],
   alternates: {
-    canonical: "https://vapeshophyderabad.com/locations",
+    canonical: "https://www.vapeshophyderabad.com/locations",
   },
 };
 

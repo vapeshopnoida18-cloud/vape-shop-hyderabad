@@ -6,6 +6,6 @@ export default function robots() {
         allow: "/",
       },
     ],
-    sitemap: "https://vapeshophyderabad.com/sitemap.xml",
+    sitemap: "https://www.vapeshophyderabad.com/sitemap.xml",
   };
 }

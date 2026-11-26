@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
       ...loc.pincodes.map((p) => `vape delivery ${p}`),
     ],
     alternates: {
-      canonical: `https://vapeshophyderabad.com/locations/${loc.slug}`,
+      canonical: `https://www.vapeshophyderabad.com/locations/${loc.slug}`,
     },
   };
 }

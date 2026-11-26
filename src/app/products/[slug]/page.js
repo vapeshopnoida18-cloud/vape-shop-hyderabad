@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
       product.category,
     ],
     alternates: {
-      canonical: `https://vapeshophyderabad.com/products/${product.slug}`,
+      canonical: `https://www.vapeshophyderabad.com/products/${product.slug}`,
     },
     openGraph: {
       title: `${product.name} – VSH Vape Shop Hyderabad`,
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({ params }) {
             "@context": "https://schema.org",
             "@type": "Product",
             name: product.name,
-            image: `https://vapeshophyderabad.com${product.image}`,
+            image: `https://www.vapeshophyderabad.com${product.image}`,
             description: product.description,
             brand: {
               "@type": "Brand",
