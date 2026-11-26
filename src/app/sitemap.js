@@ -24,6 +24,12 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 0.85,
     },
+    {
+      url: `${BASE_URL}/sitemap`,
+      lastModified: new Date("2026-11-26"),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
   ];
 
   const productRoutes = products.map((p) => ({

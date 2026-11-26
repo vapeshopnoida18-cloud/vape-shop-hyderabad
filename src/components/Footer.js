@@ -390,6 +390,12 @@ export default function Footer() {
             <span aria-hidden="true" className="vsh-footer-bottom-sep">
               &bull;
             </span>
+            <Link href="/sitemap" className="vsh-footer-bottom-link">
+              Sitemap
+            </Link>
+            <span aria-hidden="true" className="vsh-footer-bottom-sep">
+              &bull;
+            </span>
             <span className="vsh-footer-bottom-loc">
               Hyderabad, Telangana
             </span>
