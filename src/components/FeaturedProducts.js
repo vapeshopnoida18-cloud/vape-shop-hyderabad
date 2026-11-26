@@ -187,7 +187,8 @@ export default function FeaturedProducts() {
       <style>{`
         .vsh-products-section {
           background-color: var(--color-off-white);
-          padding: clamp(52px, 7vw, 84px) 0;
+          padding-top: var(--section-pt);
+          padding-bottom: var(--section-pb);
         }
 
         .vsh-products-header {

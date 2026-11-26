@@ -158,7 +158,8 @@ export default function WhyChooseUs() {
       <style>{`
         .vsh-guide-section {
           background-color: var(--color-white);
-          padding: clamp(48px, 6vw, 76px) 0;
+          padding-top: var(--section-pt);
+          padding-bottom: var(--section-pb);
         }
 
         .vsh-guide-wrap {

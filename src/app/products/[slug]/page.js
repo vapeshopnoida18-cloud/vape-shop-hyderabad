@@ -31,6 +31,9 @@ export async function generateMetadata({ params }) {
       "free vape delivery hyderabad",
       product.category,
     ],
+    alternates: {
+      canonical: `https://vapeshophyderabad.com/products/${product.slug}`,
+    },
     openGraph: {
       title: `${product.name} – VSH Vape Shop Hyderabad`,
       description: product.description,

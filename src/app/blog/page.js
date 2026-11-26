@@ -13,6 +13,9 @@ export const metadata = {
     "elfbar verification hyderabad",
     "vape shop hyderabad guide",
   ],
+  alternates: {
+    canonical: "https://vapeshophyderabad.com/blog",
+  },
 };
 
 export default function BlogPage() {

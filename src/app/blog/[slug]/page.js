@@ -29,6 +29,9 @@ export async function generateMetadata({ params }) {
       "vape blog hyderabad",
       "free vape delivery hyderabad",
     ],
+    alternates: {
+      canonical: `https://vapeshophyderabad.com/blog/${post.slug}`,
+    },
   };
 }
 

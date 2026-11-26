@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import {
   MdExpandLess,
@@ -349,7 +349,8 @@ export default function ReviewsSection() {
 
         .vsh-reviews-section {
           background-color: var(--color-off-white);
-          padding: clamp(56px, 7vw, 88px) 0;
+          padding-top: var(--section-pt);
+          padding-bottom: var(--section-pb);
         }
 
         .vsh-reviews-header {

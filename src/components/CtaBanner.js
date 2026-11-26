@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import {
   MdBolt,
@@ -102,7 +102,8 @@ export default function CtaBanner() {
             var(--color-primary-dark) 58%,
             #630101 100%
           );
-          padding: clamp(48px, 7vw, 84px) 0;
+          padding-top: var(--section-pt);
+          padding-bottom: var(--section-pb);
           position: relative;
           overflow: hidden;
         }

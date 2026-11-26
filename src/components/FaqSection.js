@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { MdExpandMore } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
@@ -151,7 +151,8 @@ export default function FaqSection() {
       <style>{`
         .vsh-faq-section {
           background-color: var(--color-white);
-          padding: clamp(52px, 7vw, 84px) 0;
+          padding-top: var(--section-pt);
+          padding-bottom: var(--section-pb);
         }
 
         .vsh-faq-header {

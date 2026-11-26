@@ -24,8 +24,8 @@
   --color-text-muted: #6b7280;
 
   /* Spacing Scale */
-  --section-pt: 80px;
-  --section-pb: 80px;
+  --section-pt: 64px;
+  --section-pb: 64px;
   --container-max: 1280px;
   --container-px: 20px;
 
@@ -427,8 +427,8 @@ button {
    ===================================================== */
 @media (max-width: 768px) {
   :root {
-    --section-pt: 56px;
-    --section-pb: 56px;
+    --section-pt: 48px;
+    --section-pb: 48px;
     --container-px: 16px;
   }
   .section-header {
@@ -438,7 +438,7 @@ button {
 
 @media (max-width: 480px) {
   :root {
-    --section-pt: 44px;
-    --section-pb: 44px;
+    --section-pt: 36px;
+    --section-pb: 36px;
   }
 }

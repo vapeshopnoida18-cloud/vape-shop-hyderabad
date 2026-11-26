@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import {
   MdAccessTime,
   MdBolt,
@@ -29,6 +29,9 @@ export const metadata = {
     "vape shop gachibowli",
     "vape shop near me hyderabad",
   ],
+  alternates: {
+    canonical: "https://vapeshophyderabad.com/locations",
+  },
 };
 
 const networkBenefits = [

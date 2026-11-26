@@ -91,7 +91,8 @@ export default function StoreHighlights() {
       <style>{`
         .vsh-highlights-section {
           background-color: var(--color-white);
-          padding: clamp(44px, 6vw, 72px) 0;
+          padding-top: var(--section-pt);
+          padding-bottom: var(--section-pb);
         }
 
         .vsh-highlights-grid {

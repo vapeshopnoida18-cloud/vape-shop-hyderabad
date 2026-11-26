@@ -130,7 +130,8 @@ export default function VapingAwareness() {
       <style>{`
         .vsh-awareness-section {
           background-color: var(--color-white);
-          padding: clamp(52px, 7vw, 84px) 0;
+          padding-top: var(--section-pt);
+          padding-bottom: var(--section-pb);
         }
 
         .vsh-awareness-header {
