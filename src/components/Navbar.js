@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -253,7 +253,7 @@ export default function Navbar() {
               <span className="vsh-count-badge">{cartCount}</span>
             </button>
 
-            {/* WhatsApp CTA */}
+            {/* WhatsApp CTA - Full button on desktop, icon-only on mobile */}
             <a
               href="https://wa.me/919251097294?text=Hi%2C%20I%20want%20to%20order%20vapes%20from%20VSH%20Vape%20Shop%20Hyderabad"
               target="_blank"
@@ -262,7 +262,7 @@ export default function Navbar() {
               className="btn btn-gold btn-sm vsh-wa-nav-btn"
             >
               <FaWhatsapp aria-hidden="true" />
-              <span>WhatsApp Order</span>
+              <span className="vsh-wa-label">WhatsApp Order</span>
             </a>
 
             {/* Mobile Hamburger */}
@@ -1085,7 +1085,7 @@ export default function Navbar() {
           margin-top: 4px;
         }
 
-        /* â”€â”€ Responsive Breakpoints â”€â”€ */
+        /* -- Responsive Breakpoints -- */
         @media (max-width: 1023px) {
           .vsh-desktop-nav {
             display: none;
@@ -1099,8 +1099,26 @@ export default function Navbar() {
           .vsh-search-wrap {
             display: none;
           }
+          /* Show WhatsApp as icon-only circle on mobile */
           .vsh-wa-nav-btn {
+            width: 40px !important;
+            height: 40px !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            min-width: unset !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.25rem !important;
+          }
+          .vsh-wa-label {
             display: none !important;
+          }
+          .vsh-navbar-inner {
+            gap: 8px;
+          }
+          .vsh-nav-actions {
+            gap: 4px;
           }
         }
 
@@ -1108,8 +1126,23 @@ export default function Navbar() {
           .vsh-nav-logo {
             height: 38px;
           }
+          .vsh-icon-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 1.1rem;
+          }
+          .vsh-wa-nav-btn {
+            width: 36px !important;
+            height: 36px !important;
+            font-size: 1.1rem !important;
+          }
+          .vsh-hamburger-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 1.25rem;
+          }
         }
-      `}</style>
+              `}</style>
     </>
   );
 }

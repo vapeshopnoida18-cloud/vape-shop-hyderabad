@@ -4,7 +4,7 @@ import Providers from "@/components/Providers";
 
 export const metadata = {
   metadataBase: new URL("https://www.vapeshophyderabad.com"),
-  title: "Vape Shop Hyderabad | VSH â€“ Premium Vapes, Pods & E-Liquids",
+  title: "Vape Shop Hyderabad | VSH \u2013 Premium Vapes, Pods & E-Liquids",
   description:
     "VSH is Hyderabad's #1 vape shop. Shop premium disposable vapes, pod systems, e-liquids, nic salts & accessories. Same-day delivery across Hyderabad. Buy vapes online at the best price.",
   keywords: [
@@ -18,6 +18,10 @@ export const metadata = {
     "vape store hyderabad",
     "vaping hyderabad",
     "VSH vape shop",
+    "elfbar hyderabad",
+    "iget vape hyderabad",
+    "caliburn hyderabad",
+    "nasty juice hyderabad",
   ],
   authors: [{ name: "VSH Vape Shop Hyderabad" }],
   creator: "VSH Vape Shop Hyderabad",
@@ -32,7 +36,7 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshophyderabad.com",
     siteName: "VSH Vape Shop Hyderabad",
-    title: "Vape Shop Hyderabad | VSH â€“ Premium Vapes, Pods & E-Liquids",
+    title: "Vape Shop Hyderabad | VSH \u2013 Premium Vapes, Pods & E-Liquids",
     description:
       "Shop premium disposable vapes, pod systems, e-liquids & accessories in Hyderabad. Same-day delivery. Hyderabad's #1 vape shop.",
     images: [
@@ -46,7 +50,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vape Shop Hyderabad | VSH â€“ Premium Vapes, Pods & E-Liquids",
+    title: "Vape Shop Hyderabad | VSH \u2013 Premium Vapes, Pods & E-Liquids",
     description:
       "Shop premium disposable vapes, pod systems, e-liquids & accessories in Hyderabad. Same-day delivery.",
     images: ["/VSH Vape Shop Hyderabad Logo.png"],
@@ -83,7 +87,7 @@ export default function RootLayout({ children }) {
               logo: "https://www.vapeshophyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
               image: "https://www.vapeshophyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
               telephone: "+91-9251097294",
-              priceRange: "â‚¹â‚¹",
+              priceRange: "\u20b9\u20b9",
               currenciesAccepted: "INR",
               paymentAccepted: "Cash, Credit Card, UPI",
               address: {
