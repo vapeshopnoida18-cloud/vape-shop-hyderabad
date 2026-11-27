@@ -11,32 +11,32 @@ const announcements = [
   {
     Icon: FaAward,
     highlight: "Vape Shop Hyderabad",
-    text: " â€” #1 Store for Original Vapes, Pod Systems & Nic Salts",
+    text: " – #1 Store for Original Vapes, Pod Systems & Nic Salts",
   },
   {
     Icon: MdBolt,
     highlight: "Express 2-Hr Delivery",
-    text: " â€” Same-Day Doorstep Delivery Across Hyderabad",
+    text: " – Same-Day Doorstep Delivery Across Hyderabad",
   },
   {
     Icon: MdVerified,
     highlight: "100% Genuine & Authentic",
-    text: " â€” Official QR-Verified Elfbar, IGET, Caliburn & Nasty",
+    text: " – Official QR-Verified Elfbar, IGET, Caliburn & Nasty",
   },
   {
     Icon: MdLocationOn,
     highlight: "Serving All Hyderabad",
-    text: " â€” Banjara Hills, Jubilee Hills, Madhapur, HITEC City & Gachibowli",
+    text: " – Banjara Hills, Jubilee Hills, Madhapur, HITEC City & Gachibowli",
   },
   {
     Icon: MdLocalShipping,
     highlight: "Free Delivery on All Orders",
-    text: " â€” UPI, Card & Cash on Delivery Across Hyderabad",
+    text: " – UPI, Card & Cash on Delivery Across Hyderabad",
   },
   {
     Icon: FaWhatsapp,
     highlight: "Need Help? Order on WhatsApp",
-    text: " â€” Instant Confirmation & Live Order Tracking",
+    text: " – Instant Confirmation & Live Order Tracking",
     href: "https://wa.me/919251097294?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad",
   },
 ];

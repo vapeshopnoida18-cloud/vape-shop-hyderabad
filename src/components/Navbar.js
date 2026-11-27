@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -98,7 +98,7 @@ export default function Navbar() {
           {/* â”€â”€ Logo â”€â”€ */}
           <Link
             href="/"
-            aria-label="VSH Vape Shop Hyderabad â€” Home"
+            aria-label="VSH Vape Shop Hyderabad – Home"
             className="vsh-nav-logo-link"
           >
             <Image
@@ -1096,29 +1096,35 @@ export default function Navbar() {
         }
 
         @media (max-width: 767px) {
+          /* Hide the expanding search box, keep just icon */
           .vsh-search-wrap {
             display: none;
           }
           /* Show WhatsApp as icon-only circle on mobile */
           .vsh-wa-nav-btn {
-            width: 40px !important;
-            height: 40px !important;
+            width: 38px !important;
+            height: 38px !important;
             padding: 0 !important;
             border-radius: 50% !important;
             min-width: unset !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
-            font-size: 1.25rem !important;
+            font-size: 1.15rem !important;
           }
           .vsh-wa-label {
             display: none !important;
           }
           .vsh-navbar-inner {
-            gap: 8px;
+            gap: 6px;
+            padding: 0 12px;
           }
           .vsh-nav-actions {
-            gap: 4px;
+            gap: 2px;
+          }
+          .vsh-icon-btn {
+            width: 36px;
+            height: 36px;
           }
         }
 
