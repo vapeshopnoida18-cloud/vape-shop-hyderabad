@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import {
   MdBolt,
@@ -223,7 +223,8 @@ export default function CtaBanner() {
           display: flex;
           flex-direction: column;
           gap: 12px;
-          min-width: 260px;
+          min-width: 0;
+          max-width: 100%;
           padding: 22px;
           border-radius: var(--radius-md);
           background: rgba(255, 255, 255, 0.08);

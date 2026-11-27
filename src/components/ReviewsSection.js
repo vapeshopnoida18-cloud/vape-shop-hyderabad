@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import {
   MdExpandLess,
@@ -614,7 +614,10 @@ export default function ReviewsSection() {
             gap: 14px;
           }
           .vsh-review-card {
-            padding: 18px;
+            padding: 16px;
+            /* prevent card from causing horizontal overflow */
+            max-width: 100%;
+            overflow: hidden;
           }
           .vsh-reviews-actions {
             flex-direction: column;
@@ -623,6 +626,31 @@ export default function ReviewsSection() {
           .vsh-rev-load-btn,
           .vsh-rev-wa-btn {
             justify-content: center;
+            width: 100%;
+            white-space: normal;
+            text-align: center;
+          }
+          /* Summary pill wraps on small screens */
+          .vsh-reviews-summary {
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 8px 12px;
+            gap: 6px;
+          }
+          /* Buyer location ellipsis already truncates - also allow wrap on tiny screens */
+          .vsh-rev-buyer-loc {
+            white-space: normal;
+            font-size: 0.68rem;
+          }
+          .vsh-rev-author-row {
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+          .vsh-rev-time {
+            margin-left: auto;
+          }
+          .vsh-rev-quote {
+            font-size: 0.82rem;
           }
         }
       `}</style>

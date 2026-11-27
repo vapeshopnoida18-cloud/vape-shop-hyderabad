@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import Link from "next/link";
 import { MdSearch } from "react-icons/md";
@@ -220,7 +220,7 @@ export default function BlogListClient() {
           border-radius: var(--radius-full);
           border: 1.5px solid var(--color-gray);
           background: var(--color-white);
-          min-width: 240px;
+          min-width: 0;
           transition: border-color 0.2s ease;
         }
 
