@@ -39,7 +39,7 @@ const reviews = [
     product: "Nasty Bolt 50K",
     time: "4 days ago",
     rating: 5,
-    text: "Living in Gachibowli usually means waiting 24â€“48 hours for online orders, but Vape Shop Hyderabad got it to my apartment the exact same evening with zero delivery fee. 100% authentic and discreet.",
+    text: "Living in Gachibowli usually means waiting 24–48 hours for online orders, but Vape Shop Hyderabad got it to my apartment the exact same evening with zero delivery fee. 100% authentic and discreet.",
   },
   {
     name: "Rohan D.",
@@ -151,7 +151,7 @@ const reviews = [
     product: "IGET Moon K5000",
     time: "1 month ago",
     rating: 5,
-    text: "Loved the flavours available at Vape Shop Hyderabad. Ordered IGET Moon and Pod Salt juiceâ€”both arrived in 1 hour in Himayatnagar with discreet packaging.",
+    text: "Loved the flavours available at Vape Shop Hyderabad. Ordered IGET Moon and Pod Salt juice–both arrived in 1 hour in Himayatnagar with discreet packaging.",
   },
   {
     name: "Tarun B.",
@@ -206,7 +206,7 @@ export default function ReviewsSection() {
             <StarRow />
             <span className="vsh-reviews-score">4.9</span>
             <span aria-hidden="true" className="vsh-reviews-dot">
-              â€¢
+              •
             </span>
             <span className="vsh-reviews-count">
               {reviews.length} verified customer reviews
@@ -276,7 +276,7 @@ export default function ReviewsSection() {
                       />
                     </div>
                     <p className="vsh-rev-buyer-loc">
-                      Verified Buyer â€¢ {r.area}
+                      Verified Buyer • {r.area}
                     </p>
                   </div>
 
