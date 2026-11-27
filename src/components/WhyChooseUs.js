@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { MdLocalShipping, MdSearch, MdVerified } from "react-icons/md";
 
@@ -263,7 +263,7 @@ export default function WhyChooseUs() {
         /* ── 2-Column Editorial Content ── */
         .vsh-guide-columns {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: clamp(24px, 4vw, 44px);
           align-items: start;
         }

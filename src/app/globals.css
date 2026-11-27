@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
 
 /* =====================================================
@@ -62,7 +62,9 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
+  width: 100%;
 }
 
 body {
@@ -74,6 +76,15 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
+}
+
+main,
+section {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img {
@@ -104,6 +115,7 @@ button {
    ===================================================== */
 .container {
   width: 100%;
+  min-width: 0;
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--container-px);

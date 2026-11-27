@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import {
   MdExpandLess,
@@ -351,6 +351,8 @@ export default function ReviewsSection() {
           background-color: var(--color-off-white);
           padding-top: var(--section-pt);
           padding-bottom: var(--section-pb);
+          overflow-x: clip;
+          max-width: 100%;
         }
 
         .vsh-reviews-header {
@@ -418,15 +420,25 @@ export default function ReviewsSection() {
           color: var(--color-text-muted);
         }
 
-        /* â”€â”€ 3-Column Grid â”€â”€ */
+        /* ── 3-Column Grid ── */
         .vsh-reviews-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 20px;
+          width: 100%;
+          min-width: 0;
+        }
+
+        .vsh-reviews-grid > li {
+          min-width: 0;
+          max-width: 100%;
         }
 
         .vsh-review-card {
           height: 100%;
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
           display: flex;
           flex-direction: column;
           padding: 22px;
@@ -468,6 +480,8 @@ export default function ReviewsSection() {
           color: var(--color-dark-gray);
           margin: 0 0 18px;
           flex: 1;
+          overflow-wrap: anywhere;
+          word-break: break-word;
         }
 
         .vsh-rev-author-row {
@@ -651,6 +665,25 @@ export default function ReviewsSection() {
           }
           .vsh-rev-quote {
             font-size: 0.82rem;
+          }
+          .vsh-rev-product {
+            max-width: 100%;
+            white-space: normal;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .vsh-review-card {
+            padding: 14px;
+          }
+          .vsh-reviews-summary {
+            width: 100%;
+            border-radius: var(--radius-md);
+          }
+          .vsh-rev-load-btn,
+          .vsh-rev-wa-btn {
+            padding: 11px 16px;
+            font-size: 0.8125rem;
           }
         }
       `}</style>

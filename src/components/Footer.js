@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -440,7 +440,7 @@ export default function Footer() {
 
         .vsh-footer-trust-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 16px;
         }
 
@@ -890,10 +890,10 @@ export default function Footer() {
         /* â”€â”€ Responsive Breakpoints â”€â”€ */
         @media (max-width: 1120px) {
           .vsh-footer-trust-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
           .vsh-footer-grid {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 32px;
           }
         }
