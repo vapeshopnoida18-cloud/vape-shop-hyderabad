@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MdArrowBack, MdBolt } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
       "free vape delivery hyderabad",
     ],
     alternates: {
-      canonical: `https://www.vapeshophyderabad.com/blog/${post.slug}`,
+      canonical: `https://www.vapeshopshyderabad.com/blog/${post.slug}`,
     },
   };
 }

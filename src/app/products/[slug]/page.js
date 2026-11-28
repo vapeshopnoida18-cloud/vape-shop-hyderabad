@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+﻿import { notFound } from "next/navigation";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import ProductDetailClient from "@/components/ProductDetailClient";
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
       product.category,
     ],
     alternates: {
-      canonical: `https://www.vapeshophyderabad.com/products/${product.slug}`,
+      canonical: `https://www.vapeshopshyderabad.com/products/${product.slug}`,
     },
     openGraph: {
       title: `${product.name} – VSH Vape Shop Hyderabad`,
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({ params }) {
             "@context": "https://schema.org",
             "@type": "Product",
             name: product.name,
-            image: `https://www.vapeshophyderabad.com${product.image}`,
+            image: `https://www.vapeshopshyderabad.com${product.image}`,
             description: product.description,
             brand: {
               "@type": "Brand",
@@ -109,7 +109,7 @@ export default async function ProductDetailPage({ params }) {
             ],
             offers: {
               "@type": "Offer",
-              url: `https://www.vapeshophyderabad.com/products/${product.slug}`,
+              url: `https://www.vapeshopshyderabad.com/products/${product.slug}`,
               priceCurrency: "INR",
               price: String(product.price),
               availability: "https://schema.org/InStock",

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   MdAccessTime,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
       ...loc.pincodes.map((p) => `vape delivery ${p}`),
     ],
     alternates: {
-      canonical: `https://www.vapeshophyderabad.com/locations/${loc.slug}`,
+      canonical: `https://www.vapeshopshyderabad.com/locations/${loc.slug}`,
     },
   };
 }

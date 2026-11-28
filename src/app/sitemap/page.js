@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   MdArticle,
   MdLocationOn,
@@ -18,7 +18,7 @@ export const metadata = {
   description:
     "Complete HTML sitemap for VSH Vape Shop Hyderabad. Browse all 25 authentic vape products, 12 Hyderabad express delivery hubs, and 12 vaping guides.",
   alternates: {
-    canonical: "https://www.vapeshophyderabad.com/sitemap",
+    canonical: "https://www.vapeshopshyderabad.com/sitemap",
   },
 };
 
@@ -167,13 +167,13 @@ export default function HtmlSitemapPage() {
                   "@type": "ListItem",
                   position: 1,
                   name: "Home",
-                  item: "https://www.vapeshophyderabad.com",
+                  item: "https://www.vapeshopshyderabad.com",
                 },
                 {
                   "@type": "ListItem",
                   position: 2,
                   name: "Sitemap",
-                  item: "https://www.vapeshophyderabad.com/sitemap",
+                  item: "https://www.vapeshopshyderabad.com/sitemap",
                 },
               ],
             }),

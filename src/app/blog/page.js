@@ -1,4 +1,4 @@
-import AnnouncementBar from "@/components/AnnouncementBar";
+﻿import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import BlogListClient from "@/components/BlogListClient";
 import Footer from "@/components/Footer";
@@ -14,7 +14,7 @@ export const metadata = {
     "vape shop hyderabad guide",
   ],
   alternates: {
-    canonical: "https://www.vapeshophyderabad.com/blog",
+    canonical: "https://www.vapeshopshyderabad.com/blog",
   },
 };
 

@@ -1,8 +1,8 @@
-import { products } from "@/data/products";
+﻿import { products } from "@/data/products";
 import { hyderabadLocations } from "@/data/locations";
 import { blogPosts } from "@/data/blogs";
 
-const BASE_URL = "https://www.vapeshophyderabad.com";
+const BASE_URL = "https://www.vapeshopshyderabad.com";
 
 export default function sitemap() {
   const staticRoutes = [

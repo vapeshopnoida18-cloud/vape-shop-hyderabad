@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   MdAccessTime,
   MdBolt,
@@ -30,7 +30,7 @@ export const metadata = {
     "vape shop near me hyderabad",
   ],
   alternates: {
-    canonical: "https://www.vapeshophyderabad.com/locations",
+    canonical: "https://www.vapeshopshyderabad.com/locations",
   },
 };
 

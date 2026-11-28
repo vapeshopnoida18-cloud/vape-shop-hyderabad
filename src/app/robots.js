@@ -1,4 +1,4 @@
-export default function robots() {
+﻿export default function robots() {
   return {
     rules: [
       {
@@ -6,6 +6,6 @@ export default function robots() {
         allow: "/",
       },
     ],
-    sitemap: "https://www.vapeshophyderabad.com/sitemap.xml",
+    sitemap: "https://www.vapeshopshyderabad.com/sitemap.xml",
   };
 }
