@@ -1,4 +1,4 @@
-﻿import "./globals.css";
+import "./globals.css";
 import Providers from "@/components/Providers";
 // Font loaded via globals.css @import for sandbox compatibility
 
@@ -9,8 +9,12 @@ export const metadata = {
     "VSH is Hyderabad's #1 vape shop. Shop premium disposable vapes, pod systems, e-liquids, nic salts & accessories. Same-day delivery across Hyderabad. Buy vapes online at the best price.",
   keywords: [
     "vape shop hyderabad",
+    "best vape shop in hyderabad",
     "vapes in hyderabad",
     "buy vapes hyderabad",
+    "vape delivery hyderabad",
+    "same day vape delivery hyderabad",
+    "online vape store hyderabad",
     "disposable vapes hyderabad",
     "pod system hyderabad",
     "e-liquid hyderabad",
@@ -19,8 +23,12 @@ export const metadata = {
     "vaping hyderabad",
     "VSH vape shop",
     "elfbar hyderabad",
+    "elfbar ice king 40k hyderabad",
     "iget vape hyderabad",
+    "iget move b50000 hyderabad",
+    "iqos iluma hyderabad",
     "caliburn hyderabad",
+    "vgod hyderabad",
     "nasty juice hyderabad",
   ],
   authors: [{ name: "VSH Vape Shop Hyderabad" }],
@@ -77,44 +85,82 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Store",
-              name: "VSH Vape Shop Hyderabad",
-              description:
-                "Hyderabad's #1 premium vape shop. We stock disposable vapes, pod systems, e-liquids, nic salts and accessories.",
-              url: "https://www.vapeshopshyderabad.com",
-              logo: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
-              image: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
-              telephone: "+91-9251097294",
-              priceRange: "\u20b9\u20b9",
-              currenciesAccepted: "INR",
-              paymentAccepted: "Cash, Credit Card, UPI",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Hyderabad",
-                addressRegion: "Telangana",
-                postalCode: "500000",
-                addressCountry: "IN",
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "Vape Shop Hyderabad – VSH",
+                alternateName: ["VSH Vape Shop Hyderabad", "Vape Shops Hyderabad"],
+                url: "https://www.vapeshopshyderabad.com",
               },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: "17.3850",
-                longitude: "78.4867",
-              },
-              openingHoursSpecification: {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday",
+              {
+                "@context": "https://schema.org",
+                "@type": "Store",
+                name: "VSH Vape Shop Hyderabad",
+                alternateName: "Vape Shop Hyderabad",
+                description:
+                  "Hyderabad's #1 premium vape shop. We stock 100% QR-verified disposable vapes, pod systems, IQOS ILUMA kits, e-liquids, nic salts and accessories with free 2-hour delivery across Hyderabad.",
+                url: "https://www.vapeshopshyderabad.com",
+                logo: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+                image:
+                  "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+                telephone: "+91-9251097294",
+                priceRange: "\u20b9\u20b9",
+                currenciesAccepted: "INR",
+                paymentAccepted: "Cash, Credit Card, UPI",
+                areaServed: [
+                  "Hyderabad",
+                  "Banjara Hills",
+                  "Jubilee Hills",
+                  "Madhapur",
+                  "HITEC City",
+                  "Gachibowli",
+                  "Kondapur",
+                  "Kukatpally",
+                  "Begumpet",
+                  "Secunderabad",
+                  "Manikonda",
+                  "Tolichowki",
+                  "Kokapet",
                 ],
-                opens: "10:00",
-                closes: "22:00",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Hyderabad",
+                  addressRegion: "Telangana",
+                  postalCode: "500000",
+                  addressCountry: "IN",
+                },
+                geo: {
+                  "@type": "GeoCoordinates",
+                  latitude: "17.3850",
+                  longitude: "78.4867",
+                },
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: "4.9",
+                  reviewCount: "20",
+                  bestRating: "5",
+                },
+                openingHoursSpecification: {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                  ],
+                  opens: "10:00",
+                  closes: "22:00",
+                },
+                sameAs: [
+                  "https://www.instagram.com/vapeshopshyderabad",
+                  "https://www.facebook.com/vapeshopshyderabad",
+                ],
               },
-              sameAs: [
-                "https://www.instagram.com/vapeshophyderabad",
-                "https://www.facebook.com/vapeshophyderabad",
-              ],
-            }),
+            ]),
           }}
         />
       </head>
