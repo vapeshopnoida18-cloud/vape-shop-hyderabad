@@ -112,7 +112,7 @@ export default async function LocationHubPage({ params }) {
 
             <div className="vsh-hub-ctas">
               <a
-                href={`https://wa.me/919251097294?text=${encodeURIComponent(
+                href={`https://wa.me/919829593886?text=${encodeURIComponent(
                   `Hi VSH Vape Shop Hyderabad, I want free express delivery in ${loc.name} (${loc.pincodes[0]}).`
                 )}`}
                 target="_blank"

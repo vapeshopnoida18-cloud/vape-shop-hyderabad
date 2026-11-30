@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -237,6 +237,30 @@ export default function FeaturedProducts() {
                             <meta itemProp="addressCountry" content="IN" />
                             <meta itemProp="addressRegion" content="TS" />
                           </div>
+                          <div
+                            itemProp="deliveryTime"
+                            itemScope
+                            itemType="https://schema.org/ShippingDeliveryTime"
+                          >
+                            <div
+                              itemProp="handlingTime"
+                              itemScope
+                              itemType="https://schema.org/QuantitativeValue"
+                            >
+                              <meta itemProp="minValue" content="0" />
+                              <meta itemProp="maxValue" content="0" />
+                              <meta itemProp="unitCode" content="DAY" />
+                            </div>
+                            <div
+                              itemProp="transitTime"
+                              itemScope
+                              itemType="https://schema.org/QuantitativeValue"
+                            >
+                              <meta itemProp="minValue" content="0" />
+                              <meta itemProp="maxValue" content="1" />
+                              <meta itemProp="unitCode" content="DAY" />
+                            </div>
+                          </div>
                         </div>
                         <div
                           itemProp="hasMerchantReturnPolicy"
@@ -249,6 +273,14 @@ export default function FeaturedProducts() {
                             href="https://schema.org/MerchantReturnFiniteReturnWindow"
                           />
                           <meta itemProp="merchantReturnDays" content="2" />
+                          <link
+                            itemProp="returnMethod"
+                            href="https://schema.org/ReturnByMail"
+                          />
+                          <link
+                            itemProp="returnFees"
+                            href="https://schema.org/FreeReturn"
+                          />
                         </div>
                         <div className="vsh-prod-prices">
                           <span className="vsh-prod-price">

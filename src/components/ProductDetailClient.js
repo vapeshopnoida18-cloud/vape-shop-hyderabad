@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -35,7 +35,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
   const savings = product.originalPrice - product.price;
   const totalAmount = product.price * quantity;
 
-  const whatsappUrl = `https://wa.me/919251097294?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919829593886?text=${encodeURIComponent(
     `Hi VSH Vape Shop Hyderabad, I want to order:\nProduct: ${product.name}\nOption: ${selectedOption}\nQuantity: ${quantity}\nTotal: ${formatINR(totalAmount)}`
   )}`;
 
@@ -262,6 +262,30 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                   <meta itemProp="addressCountry" content="IN" />
                   <meta itemProp="addressRegion" content="TS" />
                 </div>
+                <div
+                  itemProp="deliveryTime"
+                  itemScope
+                  itemType="https://schema.org/ShippingDeliveryTime"
+                >
+                  <div
+                    itemProp="handlingTime"
+                    itemScope
+                    itemType="https://schema.org/QuantitativeValue"
+                  >
+                    <meta itemProp="minValue" content="0" />
+                    <meta itemProp="maxValue" content="0" />
+                    <meta itemProp="unitCode" content="DAY" />
+                  </div>
+                  <div
+                    itemProp="transitTime"
+                    itemScope
+                    itemType="https://schema.org/QuantitativeValue"
+                  >
+                    <meta itemProp="minValue" content="0" />
+                    <meta itemProp="maxValue" content="1" />
+                    <meta itemProp="unitCode" content="DAY" />
+                  </div>
+                </div>
               </div>
               <div
                 itemProp="hasMerchantReturnPolicy"
@@ -274,6 +298,14 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                   href="https://schema.org/MerchantReturnFiniteReturnWindow"
                 />
                 <meta itemProp="merchantReturnDays" content="2" />
+                <link
+                  itemProp="returnMethod"
+                  href="https://schema.org/ReturnByMail"
+                />
+                <link
+                  itemProp="returnFees"
+                  href="https://schema.org/FreeReturn"
+                />
               </div>
               <div className="vsh-pdp-price-line">
                 <span className="vsh-pdp-price-main">
@@ -397,10 +429,10 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               <li>
                 <strong>WhatsApp &amp; Call Support:</strong>{" "}
                 <a
-                  href="tel:+919251097294"
+                  href="tel:+919829593886"
                   style={{ color: "var(--color-primary)", fontWeight: 600 }}
                 >
-                  +91 92510 97294
+                  +91 98295 93886
                 </a>
               </li>
             </ul>

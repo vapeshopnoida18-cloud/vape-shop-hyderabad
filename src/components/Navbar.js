@@ -79,7 +79,7 @@ export default function Navbar() {
 
   const wishlistedProducts = products.filter((p) => wishlistIds.includes(p.id));
 
-  const cartWhatsappUrl = `https://wa.me/919251097294?text=${encodeURIComponent(
+  const cartWhatsappUrl = `https://wa.me/919829593886?text=${encodeURIComponent(
     `Hi VSH Vape Shop Hyderabad, I want to order:\n${cartItems
       .map(
         (item, idx) =>
@@ -255,7 +255,7 @@ export default function Navbar() {
 
             {/* WhatsApp CTA - Full button on desktop, icon-only on mobile */}
             <a
-              href="https://wa.me/919251097294?text=Hi%2C%20I%20want%20to%20order%20vapes%20from%20VSH%20Vape%20Shop%20Hyderabad"
+              href="https://wa.me/919829593886?text=Hi%2C%20I%20want%20to%20order%20vapes%20from%20VSH%20Vape%20Shop%20Hyderabad"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Order on WhatsApp"
@@ -358,7 +358,7 @@ export default function Navbar() {
               ))}
               <li style={{ marginTop: "10px" }}>
                 <a
-                  href="https://wa.me/919251097294?text=Hi%2C%20I%20want%20to%20order%20vapes%20from%20VSH%20Vape%20Shop%20Hyderabad"
+                  href="https://wa.me/919829593886?text=Hi%2C%20I%20want%20to%20order%20vapes%20from%20VSH%20Vape%20Shop%20Hyderabad"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-gold"

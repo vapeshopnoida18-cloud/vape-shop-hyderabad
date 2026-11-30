@@ -4,11 +4,14 @@ import Providers from "@/components/Providers";
 
 export const metadata = {
   metadataBase: new URL("https://www.vapeshopshyderabad.com"),
-  title: "Vape Shop Hyderabad | VSH \u2013 Premium Vapes, Pods & E-Liquids",
+  title: "Vape Shop Hyderabad | Best Vape Shop – VSH Premium Vapes, Pods & E-Liquids",
   description:
-    "VSH is Hyderabad's #1 vape shop. Shop premium disposable vapes, pod systems, e-liquids, nic salts & accessories. Same-day delivery across Hyderabad. Buy vapes online at the best price.",
+    "Vape Shop Hyderabad (VSH) is Hyderabad's #1 online vape shop. Buy 100% QR-verified disposable vapes, pod systems, IQOS ILUMA, e-liquids & nic salts with free 2-hour delivery across Hyderabad.",
   keywords: [
+    "vape shop",
     "vape shop hyderabad",
+    "best vape shop",
+    "vape shop near me",
     "best vape shop in hyderabad",
     "vapes in hyderabad",
     "buy vapes hyderabad",
@@ -44,9 +47,9 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopshyderabad.com",
     siteName: "VSH Vape Shop Hyderabad",
-    title: "Vape Shop Hyderabad | VSH \u2013 Premium Vapes, Pods & E-Liquids",
+    title: "Vape Shop Hyderabad | Best Vape Shop – VSH Premium Vapes, Pods & E-Liquids",
     description:
-      "Shop premium disposable vapes, pod systems, e-liquids & accessories in Hyderabad. Same-day delivery. Hyderabad's #1 vape shop.",
+      "Vape Shop Hyderabad (VSH) – Shop premium disposable vapes, pod systems, IQOS ILUMA & e-liquids in Hyderabad with free 2-hour delivery.",
     images: [
       {
         url: "/VSH Vape Shop Hyderabad Logo.png",
@@ -58,9 +61,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vape Shop Hyderabad | VSH \u2013 Premium Vapes, Pods & E-Liquids",
+    title: "Vape Shop Hyderabad | Best Vape Shop – VSH Premium Vapes, Pods & E-Liquids",
     description:
-      "Shop premium disposable vapes, pod systems, e-liquids & accessories in Hyderabad. Same-day delivery.",
+      "Vape Shop Hyderabad (VSH) – Shop premium disposable vapes, pod systems, IQOS ILUMA & e-liquids in Hyderabad with free 2-hour delivery.",
     images: ["/VSH Vape Shop Hyderabad Logo.png"],
   },
   alternates: {
@@ -104,7 +107,7 @@ export default function RootLayout({ children }) {
                 logo: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
                 image:
                   "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
-                telephone: "+91-9251097294",
+                telephone: "+91-9829593886",
                 priceRange: "\u20b9\u20b9",
                 currenciesAccepted: "INR",
                 paymentAccepted: "Cash, Credit Card, UPI",
