@@ -45,7 +45,7 @@ export default function sitemap() {
     url: `${BASE_URL}/locations/${loc.slug}`,
     lastModified: LAST_MOD,
     changeFrequency: "weekly",
-    priority: 0.85,
+    priority: 0.7,
   }));
 
   const blogRoutes = blogPosts.map((post) => ({

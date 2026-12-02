@@ -151,12 +151,6 @@ export default function HeroSection() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Semantic H1 for SEO */}
-      <h1 className="vsh-hero-sr-only">
-        Vape Shop Hyderabad – Buy Original Disposable Vapes, Pod Systems &amp;
-        E-Liquids Online with Free Same-Day Delivery
-      </h1>
-
       <div
         className="vsh-hero-viewport"
         role="region"

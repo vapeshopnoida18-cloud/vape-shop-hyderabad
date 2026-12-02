@@ -46,13 +46,13 @@ export default function StoreHighlights() {
               <span>Vape Shop Hyderabad</span>
             </span>
 
-            <h2 id="highlights-heading" className="vsh-highlights-title">
+            <h1 id="highlights-heading" className="vsh-highlights-title">
               Vape Shop Hyderabad —{" "}
               <span className="vsh-highlights-gold">
                 100% Authentic Vapes
               </span>{" "}
               &amp; Free Express Delivery
-            </h2>
+            </h1>
 
             <p className="vsh-highlights-desc">
               Order genuine scratch-QR verified disposable vapes, pod systems,

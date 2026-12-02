@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   MdAccessTime,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
     keywords: [
       `vape shop ${loc.name.toLowerCase()}`,
       `vape delivery ${loc.name.toLowerCase()}`,
-      "vape shop hyderabad",
+      `vape store ${loc.name.toLowerCase()}`,
       ...loc.pincodes.map((p) => `vape delivery ${p}`),
     ],
     alternates: {
@@ -61,7 +61,7 @@ export default async function LocationHubPage({ params }) {
           <nav aria-label="Breadcrumb" className="vsh-hub-breadcrumb">
             <ol>
               <li>
-                <Link href="/">Home</Link>
+                <Link href="/">Vape Shop Hyderabad</Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
