@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -35,7 +35,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
   const savings = product.originalPrice - product.price;
   const totalAmount = product.price * quantity;
 
-  const whatsappUrl = `https://wa.me/919829593886?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919251097294?text=${encodeURIComponent(
     `Hi VSH Vape Shop Hyderabad, I want to order:\nProduct: ${product.name}\nOption: ${selectedOption}\nQuantity: ${quantity}\nTotal: ${formatINR(totalAmount)}`
   )}`;
 
@@ -429,10 +429,10 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               <li>
                 <strong>WhatsApp &amp; Call Support:</strong>{" "}
                 <a
-                  href="tel:+919829593886"
+                  href="tel:+919251097294"
                   style={{ color: "var(--color-primary)", fontWeight: 600 }}
                 >
-                  +91 98295 93886
+                  +91 92510 97294
                 </a>
               </li>
             </ul>

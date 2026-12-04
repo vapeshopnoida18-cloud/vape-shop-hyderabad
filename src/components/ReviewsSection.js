@@ -308,7 +308,7 @@ export default function ReviewsSection() {
           </button>
 
           <a
-            href="https://wa.me/919829593886?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
+            href="https://wa.me/919251097294?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
             target="_blank"
             rel="noopener noreferrer"
             className="vsh-rev-wa-btn"

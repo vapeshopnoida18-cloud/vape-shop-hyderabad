@@ -4,10 +4,10 @@ import { FaWhatsapp } from "react-icons/fa";
 export default function FloatingWhatsApp() {
   return (
     <a
-      href="https://wa.me/919829593886?text=Hi%20VSH%20Vape%20Shop%20Hyderabad%2C%20I%20want%20to%20place%20an%20order."
+      href="https://wa.me/919251097294?text=Hi%20VSH%20Vape%20Shop%20Hyderabad%2C%20I%20want%20to%20place%20an%20order."
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat and order on WhatsApp (+91 98295 93886)"
+      aria-label="Chat and order on WhatsApp (+91 92510 97294)"
       className="vsh-wa-float"
     >
       <span aria-hidden="true" className="vsh-wa-online-dot" />
