@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -193,7 +193,7 @@ export default function Footer() {
               </div>
 
               <a
-                href="https://wa.me/919251097294?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
+                href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="vsh-footer-info-row vsh-footer-wa-link"
@@ -204,7 +204,7 @@ export default function Footer() {
                   aria-hidden="true"
                   className="vsh-footer-info-icon"
                 />
-                <span>WhatsApp: +91 92510 97294 (Instant Order)</span>
+                <span>WhatsApp: +91 95466 94590 (Instant Order)</span>
               </a>
 
               <div className="vsh-footer-info-row">
@@ -219,7 +219,7 @@ export default function Footer() {
             </address>
 
             <a
-              href="https://wa.me/919251097294?text=Hi%2C%20I%20want%20to%20order%20vapes%20in%20Hyderabad"
+              href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20vapes%20in%20Hyderabad"
               target="_blank"
               rel="noopener noreferrer"
               className="vsh-footer-cta-btn"
@@ -299,7 +299,7 @@ export default function Footer() {
             </div>
 
             <a
-              href="https://wa.me/919251097294?text=Hi%2C%20I%20need%20support%20from%20VSH%20Vape%20Shop%20Hyderabad"
+              href="https://wa.me/919546694590?text=Hi%2C%20I%20need%20support%20from%20VSH%20Vape%20Shop%20Hyderabad"
               target="_blank"
               rel="noopener noreferrer"
               className="vsh-footer-support-link"

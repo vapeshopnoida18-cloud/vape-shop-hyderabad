@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MdArrowBack, MdBolt } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
@@ -122,7 +122,7 @@ export default async function BlogDetailPage({ params }) {
                     <span>Free 45–120 Min Delivery across Hyderabad</span>
                   </span>
                   <a
-                    href="https://wa.me/919251097294?text=Hi%2C%20I%20read%20your%20Hyderabad%20vape%20guide%20and%20want%20to%20order."
+                    href="https://wa.me/919546694590?text=Hi%2C%20I%20read%20your%20Hyderabad%20vape%20guide%20and%20want%20to%20order."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="vsh-post-wa-btn"

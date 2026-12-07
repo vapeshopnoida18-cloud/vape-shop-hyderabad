@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { MdExpandMore } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
@@ -118,7 +118,7 @@ export default function FaqSection() {
             Still have questions about vapes or delivery in Hyderabad?
           </p>
           <a
-            href="https://wa.me/919251097294?text=Hi%2C%20I%20have%20a%20question%20about%20VSH%20Vape%20Shop%20Hyderabad"
+            href="https://wa.me/919546694590?text=Hi%2C%20I%20have%20a%20question%20about%20VSH%20Vape%20Shop%20Hyderabad"
             target="_blank"
             rel="noopener noreferrer"
             className="vsh-faq-wa-btn"

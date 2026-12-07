@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import {
   MdAccessTime,
   MdBolt,
@@ -174,7 +174,7 @@ export default function LocationsPage() {
                         <MdChevronRight aria-hidden="true" />
                       </Link>
                       <a
-                        href={`https://wa.me/919251097294?text=${encodeURIComponent(
+                        href={`https://wa.me/919546694590?text=${encodeURIComponent(
                           `Hi VSH Vape Shop Hyderabad, I want free express delivery in ${loc.name}.`
                         )}`}
                         target="_blank"

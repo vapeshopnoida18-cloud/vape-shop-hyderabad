@@ -1,4 +1,4 @@
-﻿import "./globals.css";
+import "./globals.css";
 import Providers from "@/components/Providers";
 // Font loaded via globals.css @import for sandbox compatibility
 
@@ -107,7 +107,7 @@ export default function RootLayout({ children }) {
                 logo: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
                 image:
                   "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
-                telephone: "+91-9251097294",
+                telephone: "+91-9546694590",
                 priceRange: "\u20b9\u20b9",
                 currenciesAccepted: "INR",
                 paymentAccepted: "Cash, Credit Card, UPI",
