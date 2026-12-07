@@ -20,6 +20,8 @@ export async function generateMetadata({ params }) {
     return { title: "Article Not Found | VSH Vape Shop Hyderabad" };
   }
 
+  const canonicalUrl = `https://www.vapeshopshyderabad.com/blog/${post.slug}`;
+
   return {
     title: `${post.title} | VSH Vape Shop Hyderabad`,
     description: post.excerpt,
@@ -30,7 +32,21 @@ export async function generateMetadata({ params }) {
       "free vape delivery hyderabad",
     ],
     alternates: {
-      canonical: `https://www.vapeshopshyderabad.com/blog/${post.slug}`,
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: "article",
+      locale: "en_IN",
+      url: canonicalUrl,
+      siteName: "VSH Vape Shop Hyderabad",
+      title: `${post.title} | VSH Vape Shop Hyderabad`,
+      description: post.excerpt,
+      publishedTime: post.isoDate,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | VSH Vape Shop Hyderabad`,
+      description: post.excerpt,
     },
   };
 }
@@ -75,35 +91,31 @@ export default async function BlogDetailPage({ params }) {
               <span>Back to All Guides</span>
             </Link>
 
-            <article
-              itemScope
-              itemType="https://schema.org/BlogPosting"
-              className="vsh-post-article"
-            >
+            <article className="vsh-post-article">
               <header className="vsh-post-header">
                 <div className="vsh-post-meta">
                   <span className="vsh-post-cat">{post.category}</span>
                   <span aria-hidden="true">•</span>
-                  <time dateTime={post.isoDate} itemProp="datePublished">
+                  <time dateTime={post.isoDate}>
                     {post.date}
                   </time>
                   <span aria-hidden="true">•</span>
                   <span>{post.readTime}</span>
                   <span aria-hidden="true">•</span>
-                  <span itemProp="author">By {post.author}</span>
+                  <span>By {post.author}</span>
                 </div>
 
-                <h1 className="vsh-post-title" itemProp="headline">
+                <h1 className="vsh-post-title">
                   {post.title}
                 </h1>
 
                 <div className="vsh-post-intro-box">
-                  <p itemProp="description">{post.intro}</p>
+                  <p>{post.intro}</p>
                 </div>
               </header>
 
               {/* Sections */}
-              <div className="vsh-post-body" itemProp="articleBody">
+              <div className="vsh-post-body">
                 {post.sections.map((sec) => (
                   <section key={sec.heading} className="vsh-post-sec">
                     <h2>{sec.heading}</h2>
@@ -166,24 +178,62 @@ export default async function BlogDetailPage({ params }) {
           </div>
         </div>
 
-        {/* BlogPosting JSON-LD */}
+        {/* BlogPosting + BreadcrumbList JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              headline: post.title,
-              description: post.excerpt,
-              datePublished: post.isoDate,
-              author: {
-                "@type": "Organization",
-                name: post.author,
-              },
-              publisher: {
-                "@type": "Organization",
-                name: "VSH Vape Shop Hyderabad",
-              },
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  mainEntityOfPage: {
+                    "@type": "WebPage",
+                    "@id": `https://www.vapeshopshyderabad.com/blog/${post.slug}`,
+                  },
+                  headline: post.title,
+                  description: post.excerpt,
+                  image:
+                    "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+                  datePublished: post.isoDate,
+                  dateModified: post.isoDate,
+                  author: {
+                    "@type": "Organization",
+                    name: post.author,
+                  },
+                  publisher: {
+                    "@type": "Organization",
+                    name: "VSH Vape Shop Hyderabad",
+                    logo: {
+                      "@type": "ImageObject",
+                      url: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+                    },
+                  },
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    {
+                      "@type": "ListItem",
+                      position: 1,
+                      name: "Vape Shop Hyderabad",
+                      item: "https://www.vapeshopshyderabad.com",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 2,
+                      name: "Blog",
+                      item: "https://www.vapeshopshyderabad.com/blog",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      name: post.title,
+                      item: `https://www.vapeshopshyderabad.com/blog/${post.slug}`,
+                    },
+                  ],
+                },
+              ],
             }),
           }}
         />

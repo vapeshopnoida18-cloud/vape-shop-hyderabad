@@ -96,11 +96,7 @@ export default function FeaturedProducts() {
 
             return (
               <li key={product.id}>
-                <article
-                  className="vsh-prod-card"
-                  itemScope
-                  itemType="https://schema.org/Product"
-                >
+                <article className="vsh-prod-card">
                   <Link
                     href={`/products/${product.slug}`}
                     className="vsh-prod-link"
@@ -135,153 +131,21 @@ export default function FeaturedProducts() {
                         width={400}
                         height={400}
                         unoptimized
-                        itemProp="image"
                         className="vsh-prod-img"
                       />
                     </div>
 
                     {/* Details */}
                     <div className="vsh-prod-body">
-                      <span className="vsh-prod-brand" itemProp="brand">
+                      <span className="vsh-prod-brand">
                         {product.brand}
                       </span>
 
-                      <h3 className="vsh-prod-name" itemProp="name">
+                      <h3 className="vsh-prod-name">
                         {product.name}
                       </h3>
 
-                      <meta
-                        itemProp="description"
-                        content={product.description}
-                      />
-
-                      <div
-                        itemProp="aggregateRating"
-                        itemScope
-                        itemType="https://schema.org/AggregateRating"
-                      >
-                        <meta
-                          itemProp="ratingValue"
-                          content={String(product.rating || "4.9")}
-                        />
-                        <meta
-                          itemProp="reviewCount"
-                          content={String(product.reviewCount || "24")}
-                        />
-                        <meta itemProp="bestRating" content="5" />
-                      </div>
-
-                      <div
-                        itemProp="review"
-                        itemScope
-                        itemType="https://schema.org/Review"
-                      >
-                        <div
-                          itemProp="reviewRating"
-                          itemScope
-                          itemType="https://schema.org/Rating"
-                        >
-                          <meta itemProp="ratingValue" content="5" />
-                          <meta itemProp="bestRating" content="5" />
-                        </div>
-                        <div
-                          itemProp="author"
-                          itemScope
-                          itemType="https://schema.org/Person"
-                        >
-                          <meta itemProp="name" content="Verified Hyderabad Buyer" />
-                        </div>
-                        <meta
-                          itemProp="reviewBody"
-                          content={`100% genuine ${product.name} delivered fast across Hyderabad.`}
-                        />
-                      </div>
-
-                      <div
-                        className="vsh-prod-footer"
-                        itemProp="offers"
-                        itemScope
-                        itemType="https://schema.org/Offer"
-                      >
-                        <meta itemProp="priceCurrency" content="INR" />
-                        <meta
-                          itemProp="price"
-                          content={String(product.price)}
-                        />
-                        <link
-                          itemProp="availability"
-                          href="https://schema.org/InStock"
-                        />
-                        <link
-                          itemProp="url"
-                          href={`https://www.vapeshopshyderabad.com/products/${product.slug}`}
-                        />
-                        <div
-                          itemProp="shippingDetails"
-                          itemScope
-                          itemType="https://schema.org/OfferShippingDetails"
-                        >
-                          <div
-                            itemProp="shippingRate"
-                            itemScope
-                            itemType="https://schema.org/MonetaryAmount"
-                          >
-                            <meta itemProp="value" content="0" />
-                            <meta itemProp="currency" content="INR" />
-                          </div>
-                          <div
-                            itemProp="shippingDestination"
-                            itemScope
-                            itemType="https://schema.org/DefinedRegion"
-                          >
-                            <meta itemProp="addressCountry" content="IN" />
-                            <meta itemProp="addressRegion" content="TS" />
-                          </div>
-                          <div
-                            itemProp="deliveryTime"
-                            itemScope
-                            itemType="https://schema.org/ShippingDeliveryTime"
-                          >
-                            <div
-                              itemProp="handlingTime"
-                              itemScope
-                              itemType="https://schema.org/QuantitativeValue"
-                            >
-                              <meta itemProp="minValue" content="0" />
-                              <meta itemProp="maxValue" content="0" />
-                              <meta itemProp="unitCode" content="DAY" />
-                            </div>
-                            <div
-                              itemProp="transitTime"
-                              itemScope
-                              itemType="https://schema.org/QuantitativeValue"
-                            >
-                              <meta itemProp="minValue" content="0" />
-                              <meta itemProp="maxValue" content="1" />
-                              <meta itemProp="unitCode" content="DAY" />
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          itemProp="hasMerchantReturnPolicy"
-                          itemScope
-                          itemType="https://schema.org/MerchantReturnPolicy"
-                        >
-                          <meta itemProp="applicableCountry" content="IN" />
-                          <link
-                            itemProp="returnPolicyCategory"
-                            href="https://schema.org/MerchantReturnFiniteReturnWindow"
-                          />
-                          <meta itemProp="merchantReturnDays" content="2" />
-                          <link
-                            itemProp="returnMethod"
-                            href="https://schema.org/ReturnByMail"
-                          />
-                          <link
-                            itemProp="returnFees"
-                            href="https://schema.org/FreeReturn"
-                          />
-                        </div>
+                      <div className="vsh-prod-footer">
                         <div className="vsh-prod-prices">
                           <span className="vsh-prod-price">
                             {formatINR(product.price)}

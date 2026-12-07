@@ -184,6 +184,7 @@ export default function HeroSection() {
                   alt={slide.alt}
                   className="vsh-hero-img"
                   loading="eager"
+                  fetchPriority={idx === 1 ? "high" : undefined}
                   decoding="async"
                 />
               </picture>

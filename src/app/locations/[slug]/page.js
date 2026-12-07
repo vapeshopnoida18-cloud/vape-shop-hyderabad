@@ -26,17 +26,34 @@ export async function generateMetadata({ params }) {
     return { title: "Location Not Found | VSH Vape Shop Hyderabad" };
   }
 
+  const canonicalUrl = `https://www.vapeshopshyderabad.com/locations/${loc.slug}`;
+  const title = `Express Vape Delivery in ${loc.name}, Hyderabad (${loc.deliveryTime}) – VSH`;
+  const description = `${loc.description} Pincodes covered: ${loc.pincodes.join(", ")}. Key areas: ${loc.keyAreas}.`;
+
   return {
-    title: `Vape Shop in ${loc.name}, Hyderabad | Free ${loc.deliveryTime} Delivery – VSH`,
-    description: `${loc.description} Pincodes covered: ${loc.pincodes.join(", ")}. Key areas: ${loc.keyAreas}.`,
+    title,
+    description,
     keywords: [
-      `vape shop ${loc.name.toLowerCase()}`,
       `vape delivery ${loc.name.toLowerCase()}`,
+      `vape shop ${loc.name.toLowerCase()}`,
       `vape store ${loc.name.toLowerCase()}`,
       ...loc.pincodes.map((p) => `vape delivery ${p}`),
     ],
     alternates: {
-      canonical: `https://www.vapeshopshyderabad.com/locations/${loc.slug}`,
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      url: canonicalUrl,
+      siteName: "VSH Vape Shop Hyderabad",
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }
@@ -81,7 +98,7 @@ export default async function LocationHubPage({ params }) {
             </span>
 
             <h1>
-              Vape Shop in <span>{loc.name}</span>, Hyderabad
+              Express Vape Delivery in <span>{loc.name}</span>, Hyderabad
             </h1>
 
             <p className="vsh-hub-desc">{loc.description}</p>
@@ -124,7 +141,7 @@ export default async function LocationHubPage({ params }) {
               </a>
               <Link href="/#featured" className="btn btn-outline-gold">
                 <MdBolt aria-hidden="true" />
-                <span>Browse All 25 Products</span>
+                <span>Browse All {products.length} Products</span>
               </Link>
             </div>
           </section>
@@ -137,7 +154,13 @@ export default async function LocationHubPage({ params }) {
               {topProducts.map((p) => (
                 <li key={p.id}>
                   <Link href={`/products/${p.slug}`} className="vsh-hub-prod-card">
-                    <img src={p.image} alt={p.alt} />
+                    <img
+                      src={p.image}
+                      alt={p.alt}
+                      width={260}
+                      height={260}
+                      loading="lazy"
+                    />
                     <div>
                       <span>{p.brand}</span>
                       <h3>{p.name}</h3>
@@ -149,6 +172,56 @@ export default async function LocationHubPage({ params }) {
             </ul>
           </section>
         </div>
+
+        {/* Location Hub + BreadcrumbList JSON-LD */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Store",
+                  name: `VSH Vape Shop Hyderabad – ${loc.name}`,
+                  url: `https://www.vapeshopshyderabad.com/locations/${loc.slug}`,
+                  telephone: "+91-9546694590",
+                  priceRange: "\u20b9\u20b9",
+                  areaServed: [loc.name, "Hyderabad", ...loc.pincodes],
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: loc.name,
+                    addressRegion: "Telangana",
+                    postalCode: loc.pincodes[0],
+                    addressCountry: "IN",
+                  },
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    {
+                      "@type": "ListItem",
+                      position: 1,
+                      name: "Vape Shop Hyderabad",
+                      item: "https://www.vapeshopshyderabad.com",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 2,
+                      name: "Hyderabad Locations",
+                      item: "https://www.vapeshopshyderabad.com/locations",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      name: loc.name,
+                      item: `https://www.vapeshopshyderabad.com/locations/${loc.slug}`,
+                    },
+                  ],
+                },
+              ],
+            }),
+          }}
+        />
       </main>
 
       <Footer />

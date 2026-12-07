@@ -102,13 +102,11 @@ export default function Footer() {
     <footer
       id="contact"
       role="contentinfo"
-      itemScope
-      itemType="https://schema.org/Store"
       className="vsh-footer"
     >
       <div className="container">
         <h2 className="vsh-sr-only">
-          VSH Vape Shop Hyderabad â€” Store Information, Delivery Areas, Brands
+          VSH Vape Shop Hyderabad — Store Information, Delivery Areas, Brands
           &amp; Support
         </h2>
 
@@ -142,7 +140,7 @@ export default function Footer() {
             <div className="vsh-footer-brand-top">
               <Link
                 href="/"
-                aria-label="VSH Vape Shop Hyderabad â€” Home"
+                aria-label="VSH Vape Shop Hyderabad — Home"
                 className="vsh-footer-logo-link"
               >
                 <Image
@@ -151,7 +149,6 @@ export default function Footer() {
                   width={220}
                   height={64}
                   unoptimized
-                  itemProp="logo"
                   className="vsh-footer-logo"
                 />
               </Link>
@@ -162,8 +159,8 @@ export default function Footer() {
               </span>
             </div>
 
-            <p className="vsh-footer-desc" itemProp="description">
-              <strong itemProp="name" className="vsh-footer-brand-name">
+            <p className="vsh-footer-desc">
+              <strong className="vsh-footer-brand-name">
                 VSH Vape Shop Hyderabad
               </strong>{" "}
               is Hyderabad&apos;s premier destination to buy original disposable
@@ -172,21 +169,14 @@ export default function Footer() {
               orders.
             </p>
 
-            <address
-              className="vsh-footer-address"
-              itemProp="address"
-              itemScope
-              itemType="https://schema.org/PostalAddress"
-            >
+            <address className="vsh-footer-address">
               <div className="vsh-footer-info-row">
                 <MdLocationOn
                   aria-hidden="true"
                   className="vsh-footer-info-icon"
                 />
                 <span>
-                  Serving{" "}
-                  <span itemProp="addressLocality">Hyderabad</span>,{" "}
-                  <span itemProp="addressRegion">Telangana</span> â€” Banjara
+                  Serving Hyderabad, Telangana — Banjara
                   Hills, Jubilee Hills, Madhapur, HITEC City, Gachibowli &amp;
                   All Areas
                 </span>
@@ -197,7 +187,6 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="vsh-footer-info-row vsh-footer-wa-link"
-                itemProp="telephone"
                 aria-label="Chat and order on WhatsApp with VSH Vape Shop Hyderabad"
               >
                 <FaWhatsapp
@@ -212,8 +201,8 @@ export default function Footer() {
                   aria-hidden="true"
                   className="vsh-footer-info-icon"
                 />
-                <time itemProp="openingHours" dateTime="Mo-Su 10:00-23:30">
-                  10:00 AM â€“ 11:30 PM (Open All 7 Days)
+                <time dateTime="Mo-Su 10:00-23:30">
+                  10:00 AM – 11:30 PM (Open All 7 Days)
                 </time>
               </div>
             </address>
@@ -294,7 +283,7 @@ export default function Footer() {
                 <span>Accepted Payments</span>
               </span>
               <p className="vsh-footer-payment-methods">
-                UPI â€¢ Credit / Debit Cards â€¢ Cash on Delivery (COD)
+                UPI • Credit / Debit Cards • Cash on Delivery (COD)
               </p>
             </div>
 

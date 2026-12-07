@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import {
   MdBolt,
   MdCheckCircleOutline,
@@ -55,14 +56,55 @@ export default function StoreHighlights() {
             </h1>
 
             <p className="vsh-highlights-desc">
-              Order genuine scratch-QR verified disposable vapes, pod systems,
-              and premium e-liquids from{" "}
+              Looking for the best{" "}
               <strong className="vsh-highlights-strong">
                 Vape Shop Hyderabad
               </strong>
-              . Free same-day doorstep delivery across Banjara Hills, Jubilee
-              Hills, Madhapur, HITEC City, Gachibowli, and all Hyderabad areas.
+              ? Order genuine scratch-QR verified disposable vapes, pod systems,
+              IQOS ILUMA, and premium e-liquids directly from{" "}
+              <Link href="/#featured" className="vsh-highlights-strong">
+                VSH Vape Shop Hyderabad
+              </Link>
+              . Enjoy free same-day doorstep delivery + Cash on Delivery across{" "}
+              <Link href="/locations/banjara-hills" className="vsh-highlights-strong">
+                Banjara Hills
+              </Link>
+              ,{" "}
+              <Link href="/locations/jubilee-hills" className="vsh-highlights-strong">
+                Jubilee Hills
+              </Link>
+              ,{" "}
+              <Link href="/locations/madhapur" className="vsh-highlights-strong">
+                Madhapur
+              </Link>
+              ,{" "}
+              <Link href="/locations/hitec-city" className="vsh-highlights-strong">
+                HITEC City
+              </Link>
+              ,{" "}
+              <Link href="/locations/gachibowli" className="vsh-highlights-strong">
+                Gachibowli
+              </Link>
+              , and{" "}
+              <Link href="/locations" className="vsh-highlights-strong">
+                all Hyderabad delivery areas
+              </Link>
+              .
             </p>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "20px" }}>
+              <Link href="/#featured" className="btn btn-primary btn-sm">
+                Shop Best Selling Vapes
+              </Link>
+              <a
+                href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gold btn-sm"
+              >
+                Order on WhatsApp (+91 95466 94590)
+              </a>
+            </div>
           </div>
 
           {/* Right Column: 2x2 Minimal Feature Cards */}

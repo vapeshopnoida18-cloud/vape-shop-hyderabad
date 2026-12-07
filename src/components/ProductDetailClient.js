@@ -104,8 +104,6 @@ export default function ProductDetailClient({ product, relatedProducts }) {
         <section
           aria-labelledby="product-title"
           className="vsh-pdp-showcase"
-          itemScope
-          itemType="https://schema.org/Product"
         >
           {/* Left: Product Image & 3 Micro Trust Cards */}
           <div className="vsh-pdp-media-col">
@@ -122,7 +120,6 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                 height={650}
                 unoptimized
                 priority
-                itemProp="image"
                 className="vsh-pdp-img"
               />
             </div>
@@ -158,7 +155,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
           {/* Right: Buy Box */}
           <div className="vsh-pdp-buy-col">
             <div className="vsh-pdp-meta-top">
-              <span className="vsh-pdp-brand-pill" itemProp="brand">
+              <span className="vsh-pdp-brand-pill">
                 Brand: {product.brand}
               </span>
               <span className="vsh-pdp-stock-pill">
@@ -167,26 +164,11 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               </span>
             </div>
 
-            <h1 id="product-title" className="vsh-pdp-title" itemProp="name">
+            <h1 id="product-title" className="vsh-pdp-title">
               {product.name}
             </h1>
-            <meta itemProp="description" content={product.description} />
 
-            <div
-              className="vsh-pdp-rating-row"
-              itemProp="aggregateRating"
-              itemScope
-              itemType="https://schema.org/AggregateRating"
-            >
-              <meta
-                itemProp="ratingValue"
-                content={String(product.rating || "4.9")}
-              />
-              <meta
-                itemProp="reviewCount"
-                content={String(product.reviewCount || "24")}
-              />
-              <meta itemProp="bestRating" content="5" />
+            <div className="vsh-pdp-rating-row">
               <span className="vsh-pdp-stars" aria-label="5 out of 5 stars">
                 {[0, 1, 2, 3, 4].map((idx) => (
                   <MdStar key={idx} aria-hidden="true" />
@@ -198,115 +180,8 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               </span>
             </div>
 
-            <div
-              itemProp="review"
-              itemScope
-              itemType="https://schema.org/Review"
-            >
-              <div
-                itemProp="reviewRating"
-                itemScope
-                itemType="https://schema.org/Rating"
-              >
-                <meta itemProp="ratingValue" content="5" />
-                <meta itemProp="bestRating" content="5" />
-              </div>
-              <div
-                itemProp="author"
-                itemScope
-                itemType="https://schema.org/Person"
-              >
-                <meta itemProp="name" content="Rahul M." />
-              </div>
-              <meta
-                itemProp="reviewBody"
-                content={`Ordered ${product.name} from VSH Vape Shop Hyderabad. 100% genuine QR-verified with free same-day delivery.`}
-              />
-            </div>
-
             {/* Price Box */}
-            <div
-              className="vsh-pdp-price-box"
-              itemProp="offers"
-              itemScope
-              itemType="https://schema.org/Offer"
-            >
-              <meta itemProp="priceCurrency" content="INR" />
-              <meta itemProp="price" content={String(product.price)} />
-              <link
-                itemProp="availability"
-                href="https://schema.org/InStock"
-              />
-              <link
-                itemProp="url"
-                href={`https://www.vapeshopshyderabad.com/products/${product.slug}`}
-              />
-              <div
-                itemProp="shippingDetails"
-                itemScope
-                itemType="https://schema.org/OfferShippingDetails"
-              >
-                <div
-                  itemProp="shippingRate"
-                  itemScope
-                  itemType="https://schema.org/MonetaryAmount"
-                >
-                  <meta itemProp="value" content="0" />
-                  <meta itemProp="currency" content="INR" />
-                </div>
-                <div
-                  itemProp="shippingDestination"
-                  itemScope
-                  itemType="https://schema.org/DefinedRegion"
-                >
-                  <meta itemProp="addressCountry" content="IN" />
-                  <meta itemProp="addressRegion" content="TS" />
-                </div>
-                <div
-                  itemProp="deliveryTime"
-                  itemScope
-                  itemType="https://schema.org/ShippingDeliveryTime"
-                >
-                  <div
-                    itemProp="handlingTime"
-                    itemScope
-                    itemType="https://schema.org/QuantitativeValue"
-                  >
-                    <meta itemProp="minValue" content="0" />
-                    <meta itemProp="maxValue" content="0" />
-                    <meta itemProp="unitCode" content="DAY" />
-                  </div>
-                  <div
-                    itemProp="transitTime"
-                    itemScope
-                    itemType="https://schema.org/QuantitativeValue"
-                  >
-                    <meta itemProp="minValue" content="0" />
-                    <meta itemProp="maxValue" content="1" />
-                    <meta itemProp="unitCode" content="DAY" />
-                  </div>
-                </div>
-              </div>
-              <div
-                itemProp="hasMerchantReturnPolicy"
-                itemScope
-                itemType="https://schema.org/MerchantReturnPolicy"
-              >
-                <meta itemProp="applicableCountry" content="IN" />
-                <link
-                  itemProp="returnPolicyCategory"
-                  href="https://schema.org/MerchantReturnFiniteReturnWindow"
-                />
-                <meta itemProp="merchantReturnDays" content="2" />
-                <link
-                  itemProp="returnMethod"
-                  href="https://schema.org/ReturnByMail"
-                />
-                <link
-                  itemProp="returnFees"
-                  href="https://schema.org/FreeReturn"
-                />
-              </div>
+            <div className="vsh-pdp-price-box">
               <div className="vsh-pdp-price-line">
                 <span className="vsh-pdp-price-main">
                   {formatINR(product.price)}
@@ -319,7 +194,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                 </span>
               </div>
               <p className="vsh-pdp-tax-note">
-                Inclusive of all local dispatch taxes â€¢ Free express rider
+                Inclusive of all local dispatch taxes • Free express rider
                 delivery on all orders in Hyderabad
               </p>
             </div>
@@ -418,7 +293,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
             {/* Delivery & Payment Bullets */}
             <ul className="vsh-pdp-dispatch-info">
               <li>
-                <strong>Hyderabad Delivery:</strong> Free Same-Day 45â€“120
+                <strong>Hyderabad Delivery:</strong> Free Same-Day 45–120
                 Minutes (Banjara Hills, Jubilee Hills, Madhapur, HITEC City,
                 Gachibowli &amp; All Areas)
               </li>
@@ -510,7 +385,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               </div>
               <div className="vsh-pdp-spec-row">
                 <dt>Delivery Charge &amp; Time</dt>
-                <dd>Free â€¢ 45â€“120 Minutes</dd>
+                <dd>Free • 45–120 Minutes</dd>
               </div>
               <div className="vsh-pdp-spec-row">
                 <dt>Packaging</dt>

@@ -16,28 +16,45 @@ import { hyderabadLocations } from "@/data/locations";
 
 export const metadata = {
   title:
-    "Vape Shop Hyderabad Locations | 12 Express Delivery Hubs Across Hyderabad",
+    "Hyderabad Delivery Locations | 12 Express Vape Delivery Hubs – VSH",
   description:
-    "Find VSH Vape Shop Hyderabad express delivery hubs across Banjara Hills, Jubilee Hills, Madhapur, HITEC City, Gachibowli, Kondapur, Kukatpally, Secunderabad & more. Free 45â€“120 min doorstep delivery.",
+    "Explore VSH express delivery hubs across Banjara Hills, Jubilee Hills, Madhapur, HITEC City, Gachibowli, Kondapur, Kukatpally & Secunderabad. Free 45–120 min doorstep delivery from VSH Vape Shop Hyderabad.",
   keywords: [
-    "vape shop hyderabad locations",
-    "vape delivery hyderabad",
-    "vape shop banjara hills",
-    "vape shop jubilee hills",
-    "vape shop madhapur",
-    "vape shop hitec city",
-    "vape shop gachibowli",
-    "vape shop near me hyderabad",
+    "vape delivery hyderabad locations",
+    "express vape delivery hyderabad",
+    "vape delivery banjara hills",
+    "vape delivery jubilee hills",
+    "vape delivery madhapur",
+    "vape delivery hitec city",
+    "vape delivery gachibowli",
+    "hyderabad vape delivery hubs",
   ],
   alternates: {
     canonical: "https://www.vapeshopshyderabad.com/locations",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://www.vapeshopshyderabad.com/locations",
+    siteName: "VSH Vape Shop Hyderabad",
+    title:
+      "Hyderabad Delivery Locations | 12 Express Vape Delivery Hubs – VSH",
+    description:
+      "Free 45–120 min express delivery across Banjara Hills, Jubilee Hills, Madhapur, HITEC City, Gachibowli, Kondapur & Secunderabad from VSH Vape Shop Hyderabad.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Hyderabad Delivery Locations | 12 Express Vape Delivery Hubs – VSH",
+    description:
+      "Free 45–120 min express delivery across Banjara Hills, Jubilee Hills, Madhapur, HITEC City, Gachibowli, Kondapur & Secunderabad.",
   },
 };
 
 const networkBenefits = [
   {
     Icon: MdAccessTime,
-    title: "Free 45â€“120 Min Dispatch",
+    title: "Free 45–120 Min Dispatch",
     desc: "Direct hyperlocal point-to-point courier delivery across all central and suburban Hyderabad zones at zero delivery fee.",
   },
   {
@@ -102,24 +119,45 @@ export default function LocationsPage() {
             <span className="vsh-loc-eyebrow">
               <MdLocationOn aria-hidden="true" />
               <span>
-                Local Express Hub Network â€¢ {hyderabadLocations.length} Active
+                Local Express Hub Network • {hyderabadLocations.length} Active
                 Hyderabad Corridors
               </span>
             </span>
 
             <h1 className="vsh-loc-title">
-              Vape Shop Hyderabad â€”{" "}
+              Hyderabad Delivery{" "}
               <span className="vsh-loc-highlight">
-                Store Locations &amp; Express Hubs
+                Locations &amp; Express Hubs
               </span>
             </h1>
 
             <p className="vsh-loc-subtitle">
               We operate dedicated local dispatch hubs across Hyderabad to
-              guarantee free 45 to 120 minutes doorstep courier delivery. Select
-              your neighborhood below to view pincode coverage, estimated
-              dispatch times, and quick WhatsApp ordering.
+              guarantee free 45 to 120 minutes doorstep courier delivery from{" "}
+              <Link href="/" style={{ color: "var(--color-primary)", fontWeight: 700, textDecoration: "underline" }}>
+                VSH Vape Shop Hyderabad
+              </Link>
+              . Browse our{" "}
+              <Link href="/#featured" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                full product catalog
+              </Link>{" "}
+              or select your neighborhood below for quick WhatsApp ordering.
             </p>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "18px" }}>
+              <Link href="/#featured" className="btn btn-primary btn-sm">
+                Shop All Vapes &amp; Pod Kits
+              </Link>
+              <a
+                href="https://wa.me/919546694590?text=Hi%20VSH%20Vape%20Shop%20Hyderabad%2C%20I%20want%20to%20place%20an%20order."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gold btn-sm"
+              >
+                <FaWhatsapp aria-hidden="true" />
+                <span>Order on WhatsApp (+91 95466 94590)</span>
+              </a>
+            </div>
           </header>
 
           {/* 12 Locations 3-Column Grid */}
@@ -250,21 +288,42 @@ export default function LocationsPage() {
           </section>
         </div>
 
-        {/* JSON-LD FAQPage */}
+        {/* JSON-LD FAQPage + BreadcrumbList */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: deliveryFaqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: f.a,
+              "@graph": [
+                {
+                  "@type": "FAQPage",
+                  mainEntity: deliveryFaqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: f.a,
+                    },
+                  })),
                 },
-              })),
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    {
+                      "@type": "ListItem",
+                      position: 1,
+                      name: "Vape Shop Hyderabad",
+                      item: "https://www.vapeshopshyderabad.com",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 2,
+                      name: "Hyderabad Locations",
+                      item: "https://www.vapeshopshyderabad.com/locations",
+                    },
+                  ],
+                },
+              ],
             }),
           }}
         />

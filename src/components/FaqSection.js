@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Do you sell nic salts, e-liquids, and replacement coils in Hyderabad?",
-    a: "Yes, we stock over 200 imported e-liquids, nic salts (20mgâ€“50mg), refillable pod cartridges, and replacement coils compatible with Caliburn, Vaporesso XROS, Voopoo, and SMOK devices.",
+    a: "Yes, we stock over 200 imported e-liquids, nic salts (20mg–50mg), refillable pod cartridges, and replacement coils compatible with Caliburn, Vaporesso XROS, Voopoo, and SMOK devices.",
   },
   {
     q: "How fast is same-day vape delivery in Hyderabad?",
@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "What is the age requirement and return policy at VSH Vape Shop?",
-    a: "VSH strictly serves adult smokers and vapers aged 21+ only. We offer a 7-day replacement guarantee for any sealed manufacturing defectâ€”simply message our WhatsApp support team with your order details.",
+    a: "VSH strictly serves adult smokers and vapers aged 21+ only. We offer a 7-day replacement guarantee for any sealed manufacturing defect—simply message our WhatsApp support team with your order details.",
   },
 ];
 
@@ -45,8 +45,6 @@ export default function FaqSection() {
     <section
       id="faqs"
       aria-labelledby="faq-heading"
-      itemScope
-      itemType="https://schema.org/FAQPage"
       className="vsh-faq-section"
     >
       <div className="container">
@@ -70,9 +68,6 @@ export default function FaqSection() {
             return (
               <article
                 key={faq.q}
-                itemScope
-                itemProp="mainEntity"
-                itemType="https://schema.org/Question"
                 className={`vsh-faq-item ${isOpen ? "is-open" : ""}`}
               >
                 <h3 className="vsh-faq-q-wrap">
@@ -86,7 +81,7 @@ export default function FaqSection() {
                     <span className="vsh-faq-num" aria-hidden="true">
                       {num}
                     </span>
-                    <span itemProp="name" className="vsh-faq-question">
+                    <span className="vsh-faq-question">
                       {faq.q}
                     </span>
                     <span className="vsh-faq-icon-box" aria-hidden="true">
@@ -98,13 +93,10 @@ export default function FaqSection() {
                 {/* Always kept in DOM for full SEO crawlability */}
                 <div
                   id={`faq-answer-${i}`}
-                  itemScope
-                  itemProp="acceptedAnswer"
-                  itemType="https://schema.org/Answer"
                   className="vsh-faq-answer-wrap"
                   hidden={!isOpen}
                 >
-                  <p itemProp="text" className="vsh-faq-answer">
+                  <p className="vsh-faq-answer">
                     {faq.a}
                   </p>
                 </div>

@@ -4,15 +4,17 @@ import Providers from "@/components/Providers";
 
 export const metadata = {
   metadataBase: new URL("https://www.vapeshopshyderabad.com"),
-  title: "Vape Shop Hyderabad | Best Vape Shop – VSH Premium Vapes, Pods & E-Liquids",
+  title:
+    "Vape Shop Hyderabad | #1 Vape Store in Hyderabad – Free 2-Hr Delivery (VSH)",
   description:
     "Vape Shop Hyderabad (VSH) is Hyderabad's #1 online vape shop. Buy 100% QR-verified disposable vapes, pod systems, IQOS ILUMA, e-liquids & nic salts with free 2-hour delivery across Hyderabad.",
   keywords: [
-    "vape shop",
     "vape shop hyderabad",
-    "best vape shop",
-    "vape shop near me",
     "best vape shop in hyderabad",
+    "vape store hyderabad",
+    "vape shop near me hyderabad",
+    "vape shop",
+    "best vape shop",
     "vapes in hyderabad",
     "buy vapes hyderabad",
     "vape delivery hyderabad",
@@ -22,7 +24,6 @@ export const metadata = {
     "pod system hyderabad",
     "e-liquid hyderabad",
     "nic salt hyderabad",
-    "vape store hyderabad",
     "vaping hyderabad",
     "VSH vape shop",
     "elfbar hyderabad",
@@ -40,19 +41,26 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://www.vapeshopshyderabad.com",
     siteName: "VSH Vape Shop Hyderabad",
-    title: "Vape Shop Hyderabad | Best Vape Shop – VSH Premium Vapes, Pods & E-Liquids",
+    title:
+      "Vape Shop Hyderabad | #1 Vape Store in Hyderabad – Free 2-Hr Delivery (VSH)",
     description:
-      "Vape Shop Hyderabad (VSH) – Shop premium disposable vapes, pod systems, IQOS ILUMA & e-liquids in Hyderabad with free 2-hour delivery.",
+      "Vape Shop Hyderabad (VSH) – Shop 100% QR-verified disposable vapes, pod systems, IQOS ILUMA & e-liquids in Hyderabad with free 2-hour delivery.",
     images: [
       {
-        url: "/VSH Vape Shop Hyderabad Logo.png",
+        url: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
         width: 1200,
         height: 630,
         alt: "VSH Vape Shop Hyderabad",
@@ -61,13 +69,13 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vape Shop Hyderabad | Best Vape Shop – VSH Premium Vapes, Pods & E-Liquids",
+    title:
+      "Vape Shop Hyderabad | #1 Vape Store in Hyderabad – Free 2-Hr Delivery (VSH)",
     description:
-      "Vape Shop Hyderabad (VSH) – Shop premium disposable vapes, pod systems, IQOS ILUMA & e-liquids in Hyderabad with free 2-hour delivery.",
-    images: ["/VSH Vape Shop Hyderabad Logo.png"],
-  },
-  alternates: {
-    canonical: "https://www.vapeshopshyderabad.com",
+      "Vape Shop Hyderabad (VSH) – Shop 100% QR-verified disposable vapes, pod systems, IQOS ILUMA & e-liquids in Hyderabad with free 2-hour delivery.",
+    images: [
+      "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+    ],
   },
   verification: {
     google: "",
@@ -88,82 +96,101 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                name: "Vape Shop Hyderabad – VSH",
-                alternateName: ["VSH Vape Shop Hyderabad", "Vape Shops Hyderabad"],
-                url: "https://www.vapeshopshyderabad.com",
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "Store",
-                name: "VSH Vape Shop Hyderabad",
-                alternateName: "Vape Shop Hyderabad",
-                description:
-                  "Hyderabad's #1 premium vape shop. We stock 100% QR-verified disposable vapes, pod systems, IQOS ILUMA kits, e-liquids, nic salts and accessories with free 2-hour delivery across Hyderabad.",
-                url: "https://www.vapeshopshyderabad.com",
-                logo: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
-                image:
-                  "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
-                telephone: "+91-9546694590",
-                priceRange: "\u20b9\u20b9",
-                currenciesAccepted: "INR",
-                paymentAccepted: "Cash, Credit Card, UPI",
-                areaServed: [
-                  "Hyderabad",
-                  "Banjara Hills",
-                  "Jubilee Hills",
-                  "Madhapur",
-                  "HITEC City",
-                  "Gachibowli",
-                  "Kondapur",
-                  "Kukatpally",
-                  "Begumpet",
-                  "Secunderabad",
-                  "Manikonda",
-                  "Tolichowki",
-                  "Kokapet",
-                ],
-                address: {
-                  "@type": "PostalAddress",
-                  addressLocality: "Hyderabad",
-                  addressRegion: "Telangana",
-                  postalCode: "500000",
-                  addressCountry: "IN",
-                },
-                geo: {
-                  "@type": "GeoCoordinates",
-                  latitude: "17.3850",
-                  longitude: "78.4867",
-                },
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: "4.9",
-                  reviewCount: "20",
-                  bestRating: "5",
-                },
-                openingHoursSpecification: {
-                  "@type": "OpeningHoursSpecification",
-                  dayOfWeek: [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                    "Sunday",
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.vapeshopshyderabad.com/#website",
+                  name: "Vape Shop Hyderabad – VSH",
+                  alternateName: [
+                    "VSH Vape Shop Hyderabad",
+                    "Vape Shops Hyderabad",
+                    "Vape Store Hyderabad",
                   ],
-                  opens: "10:00",
-                  closes: "22:00",
+                  url: "https://www.vapeshopshyderabad.com",
+                  inLanguage: "en-IN",
+                  publisher: {
+                    "@id": "https://www.vapeshopshyderabad.com/#store",
+                  },
                 },
-                sameAs: [
-                  "https://www.instagram.com/vapeshopshyderabad",
-                  "https://www.facebook.com/vapeshopshyderabad",
-                ],
-              },
-            ]),
+                {
+                  "@type": "Store",
+                  "@id": "https://www.vapeshopshyderabad.com/#store",
+                  name: "VSH Vape Shop Hyderabad",
+                  alternateName: "Vape Shop Hyderabad",
+                  description:
+                    "Hyderabad's #1 premium vape shop. We stock 100% QR-verified disposable vapes, pod systems, IQOS ILUMA kits, e-liquids, nic salts and accessories with free 2-hour delivery across Hyderabad.",
+                  url: "https://www.vapeshopshyderabad.com",
+                  logo: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+                  image:
+                    "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+                  telephone: "+91-9546694590",
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    telephone: "+91-9546694590",
+                    contactType: "customer service",
+                    areaServed: "IN",
+                    availableLanguage: ["English", "Hindi", "Telugu"],
+                  },
+                  priceRange: "\u20b9\u20b9",
+                  currenciesAccepted: "INR",
+                  paymentAccepted: "Cash, Credit Card, UPI",
+                  areaServed: [
+                    "Hyderabad",
+                    "Banjara Hills",
+                    "Jubilee Hills",
+                    "Madhapur",
+                    "HITEC City",
+                    "Gachibowli",
+                    "Kondapur",
+                    "Kukatpally",
+                    "Begumpet",
+                    "Secunderabad",
+                    "Manikonda",
+                    "Tolichowki",
+                    "Kokapet",
+                  ],
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Hyderabad",
+                    addressRegion: "Telangana",
+                    postalCode: "500034",
+                    addressCountry: "IN",
+                  },
+                  geo: {
+                    "@type": "GeoCoordinates",
+                    latitude: "17.4156",
+                    longitude: "78.4347",
+                  },
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: "4.9",
+                    reviewCount: "20",
+                    bestRating: "5",
+                    worstRating: "1",
+                  },
+                  openingHoursSpecification: {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: [
+                      "Monday",
+                      "Tuesday",
+                      "Wednesday",
+                      "Thursday",
+                      "Friday",
+                      "Saturday",
+                      "Sunday",
+                    ],
+                    opens: "10:00",
+                    closes: "23:30",
+                  },
+                  sameAs: [
+                    "https://www.instagram.com/vapeshopshyderabad",
+                    "https://www.facebook.com/vapeshopshyderabad",
+                  ],
+                },
+              ],
+            }),
           }}
         />
       </head>

@@ -1,26 +1,27 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import { MdLocalShipping, MdSearch, MdVerified } from "react-icons/md";
 
 const trendingQueries = [
-  { label: "vape shop hyderabad", href: "#featured" },
-  { label: "buy vapes online hyderabad", href: "#featured" },
-  { label: "free vape delivery hyderabad", href: "#contact" },
-  { label: "disposable vapes hyderabad", href: "#featured" },
-  { label: "elfbar bc5000 hyderabad", href: "#featured" },
-  { label: "lost mary hyderabad", href: "#featured" },
-  { label: "iget bar hyderabad", href: "#featured" },
-  { label: "nasty vapes hyderabad", href: "#featured" },
-  { label: "uwell caliburn hyderabad", href: "#brands" },
-  { label: "vaporesso xros hyderabad", href: "#brands" },
-  { label: "nic salts hyderabad", href: "#brands" },
-  { label: "vape store banjara hills", href: "#contact" },
-  { label: "vape shop jubilee hills", href: "#contact" },
-  { label: "vape delivery madhapur", href: "#contact" },
-  { label: "vape shop hitec city", href: "#contact" },
-  { label: "vape delivery gachibowli", href: "#contact" },
-  { label: "vape shop kondapur", href: "#contact" },
-  { label: "vape delivery secunderabad", href: "#contact" },
+  { label: "vape shop hyderabad", href: "/#featured" },
+  { label: "best vape shop in hyderabad", href: "/#featured" },
+  { label: "buy vapes online hyderabad", href: "/#featured" },
+  { label: "free vape delivery hyderabad", href: "/locations" },
+  { label: "disposable vapes hyderabad", href: "/#featured" },
+  { label: "elfbar bc5000 hyderabad", href: "/products/elfbar-bc5000-disposable-vape-grape-energy" },
+  { label: "lost mary hyderabad", href: "/products/lost-mary-mt35000-turbo-pineapple-lime" },
+  { label: "iget bar hyderabad", href: "/products/iget-10000-puffs-disposable-pod-device" },
+  { label: "nasty vapes hyderabad", href: "/products/nasty-bolt-50k-hyper-puff-disposable-vape" },
+  { label: "uwell caliburn hyderabad", href: "/products/uwell-caliburn-g3-pro-35w-dynamic-ui-screen" },
+  { label: "vaporesso xros hyderabad", href: "/products/vaporesso-xros-3-mini-pod-kit-1000mah" },
+  { label: "nic salts hyderabad", href: "/products/pod-salt-classic-tobacco-nic-salt-30ml-uk" },
+  { label: "vape store banjara hills", href: "/locations/banjara-hills" },
+  { label: "vape shop jubilee hills", href: "/locations/jubilee-hills" },
+  { label: "vape delivery madhapur", href: "/locations/madhapur" },
+  { label: "vape shop hitec city", href: "/locations/hitec-city" },
+  { label: "vape delivery gachibowli", href: "/locations/gachibowli" },
+  { label: "vape shop kondapur", href: "/locations/kondapur" },
+  { label: "vape delivery secunderabad", href: "/locations/secunderabad" },
 ];
 
 const deliveryZones = [

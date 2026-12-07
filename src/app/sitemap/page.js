@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import {
   MdArticle,
   MdLocationOn,
@@ -16,18 +16,27 @@ import { blogPosts } from "@/data/blogs";
 export const metadata = {
   title: "Sitemap | VSH Vape Shop Hyderabad – All Pages, Locations & Products",
   description:
-    "Complete HTML sitemap for VSH Vape Shop Hyderabad. Browse all 25 authentic vape products, 12 Hyderabad express delivery hubs, and 12 vaping guides.",
+    "Complete HTML sitemap for VSH Vape Shop Hyderabad. Browse all 45 authentic vape products, 12 Hyderabad express delivery hubs, and 12 vaping guides.",
   alternates: {
     canonical: "https://www.vapeshopshyderabad.com/sitemap",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://www.vapeshopshyderabad.com/sitemap",
+    siteName: "VSH Vape Shop Hyderabad",
+    title: "Sitemap | VSH Vape Shop Hyderabad – All Pages, Locations & Products",
+    description:
+      "Complete HTML sitemap for VSH Vape Shop Hyderabad. Browse all authentic vape products, Hyderabad express delivery hubs, and vaping guides.",
   },
 };
 
 export default function HtmlSitemapPage() {
   const mainPages = [
     { label: "Home — VSH Vape Shop Hyderabad", href: "/" },
-    { label: "Products Catalog (25 Devices & Nic Salts)", href: "/#featured" },
-    { label: "Hyderabad Store Locations & Express Hubs (12)", href: "/locations" },
-    { label: "Vape Blog & Buying Guides (12)", href: "/blog" },
+    { label: `Products Catalog (${products.length} Devices & Nic Salts)`, href: "/#featured" },
+    { label: `Hyderabad Store Locations & Express Hubs (${hyderabadLocations.length})`, href: "/locations" },
+    { label: `Vape Blog & Buying Guides (${blogPosts.length})`, href: "/blog" },
     { label: "Hyderabad Vape Guide & Delivery Areas", href: "/#why-us" },
     { label: "Vaping Awareness & Laws in India", href: "/#awareness" },
     { label: "Customer Reviews (20 Verified)", href: "/#reviews" },

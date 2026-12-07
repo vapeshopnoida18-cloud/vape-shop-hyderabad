@@ -188,7 +188,7 @@ export default function Navbar() {
                                     {item.name}
                                   </span>
                                   <span className="vsh-search-brand">
-                                    {item.brand} â€¢ {item.category}
+                                    {item.brand} • {item.category}
                                   </span>
                                 </div>
                                 <strong className="vsh-search-price">

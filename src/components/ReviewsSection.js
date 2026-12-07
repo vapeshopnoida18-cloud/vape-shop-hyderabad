@@ -221,36 +221,17 @@ export default function ReviewsSection() {
         >
           {visibleReviews.map((r) => (
             <li key={`${r.name}-${r.area}`}>
-              <article
-                className="vsh-review-card"
-                itemScope
-                itemType="https://schema.org/Review"
-              >
-                <div
-                  itemProp="itemReviewed"
-                  itemScope
-                  itemType="https://schema.org/Store"
-                  className="vsh-rev-sr-only"
-                >
-                  <meta itemProp="name" content="VSH Vape Shop Hyderabad" />
-                </div>
-
+              <article className="vsh-review-card">
                 {/* Top row: Stars + Product */}
                 <div className="vsh-rev-top">
-                  <div
-                    itemProp="reviewRating"
-                    itemScope
-                    itemType="https://schema.org/Rating"
-                  >
-                    <meta itemProp="ratingValue" content="5" />
-                    <meta itemProp="bestRating" content="5" />
+                  <div>
                     <StarRow />
                   </div>
                   <span className="vsh-rev-product">{r.product}</span>
                 </div>
 
                 {/* Quote */}
-                <blockquote className="vsh-rev-quote" itemProp="reviewBody">
+                <blockquote className="vsh-rev-quote">
                   &ldquo;{r.text}&rdquo;
                 </blockquote>
 
@@ -261,13 +242,8 @@ export default function ReviewsSection() {
                   </span>
 
                   <div className="vsh-rev-author-info">
-                    <div
-                      className="vsh-rev-author-name-wrap"
-                      itemProp="author"
-                      itemScope
-                      itemType="https://schema.org/Person"
-                    >
-                      <span itemProp="name" className="vsh-rev-author-name">
+                    <div className="vsh-rev-author-name-wrap">
+                      <span className="vsh-rev-author-name">
                         {r.name}
                       </span>
                       <MdVerified
@@ -318,24 +294,6 @@ export default function ReviewsSection() {
           </a>
         </div>
       </div>
-
-      {/* JSON-LD AggregateRating */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Store",
-            name: "VSH Vape Shop Hyderabad",
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "4.9",
-              reviewCount: String(reviews.length),
-              bestRating: "5",
-            },
-          }),
-        }}
-      />
 
       <style>{`
         .vsh-rev-sr-only {

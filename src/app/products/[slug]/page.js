@@ -1,4 +1,4 @@
-﻿import { notFound } from "next/navigation";
+import { notFound } from "next/navigation";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import ProductDetailClient from "@/components/ProductDetailClient";
@@ -21,30 +21,44 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const canonicalUrl = `https://www.vapeshopshyderabad.com/products/${product.slug}`;
+  const imageUrl = `https://www.vapeshopshyderabad.com${product.image}`;
+
   return {
     title: `Buy ${product.name} in Hyderabad | ${formatINR(product.price)} – VSH Vape Shop Hyderabad`,
-    description: product.description,
+    description: `${product.description} Order online at VSH Vape Shop Hyderabad with free 2-hour delivery, UPI & Cash on Delivery.`,
     keywords: [
       `${product.name} Hyderabad`,
+      `buy ${product.name} online hyderabad`,
       `buy ${product.brand} Hyderabad`,
       "vape shop hyderabad",
       "free vape delivery hyderabad",
       product.category,
     ],
     alternates: {
-      canonical: `https://www.vapeshopshyderabad.com/products/${product.slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${product.name} – VSH Vape Shop Hyderabad`,
+      type: "website",
+      locale: "en_IN",
+      url: canonicalUrl,
+      siteName: "VSH Vape Shop Hyderabad",
+      title: `Buy ${product.name} in Hyderabad – VSH Vape Shop Hyderabad`,
       description: product.description,
       images: [
         {
-          url: product.image,
+          url: imageUrl,
           width: 800,
           height: 800,
           alt: product.alt,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Buy ${product.name} in Hyderabad – VSH Vape Shop Hyderabad`,
+      description: product.description,
+      images: [imageUrl],
     },
   };
 }
@@ -61,6 +75,11 @@ export default async function ProductDetailPage({ params }) {
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
+  const productUrl = `https://www.vapeshopshyderabad.com/products/${product.slug}`;
+  const productImageUrl = `https://www.vapeshopshyderabad.com${product.image}`;
+  const productSku = `VSH-${String(product.id).padStart(3, "0")}`;
+  const productMpn = `VSH-${product.id}-${product.brand.toUpperCase().replace(/[^A-Z0-9]/g, "")}`;
+
   return (
     <>
       <AnnouncementBar />
@@ -71,91 +90,126 @@ export default async function ProductDetailPage({ params }) {
       />
       <Footer />
 
-      {/* Product JSON-LD Structured Data */}
+      {/* Product + BreadcrumbList JSON-LD Structured Data (Merchant Listings Compliant) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Product",
-            name: product.name,
-            image: `https://www.vapeshopshyderabad.com${product.image}`,
-            description: product.description,
-            brand: {
-              "@type": "Brand",
-              name: product.brand,
-            },
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: String(product.rating || "4.9"),
-              reviewCount: String(product.reviewCount || "24"),
-              bestRating: "5",
-              worstRating: "1",
-            },
-            review: [
+            "@graph": [
               {
-                "@type": "Review",
-                reviewRating: {
-                  "@type": "Rating",
-                  ratingValue: "5",
-                  bestRating: "5",
+                "@type": "Product",
+                "@id": `${productUrl}#product`,
+                name: product.name,
+                url: productUrl,
+                image: [productImageUrl],
+                description: product.description,
+                sku: productSku,
+                mpn: productMpn,
+                category: product.category,
+                brand: {
+                  "@type": "Brand",
+                  name: product.brand,
                 },
-                author: {
-                  "@type": "Person",
-                  name: "Rahul M.",
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: Number(product.rating || 4.9),
+                  reviewCount: Number(product.reviewCount || 24),
+                  bestRating: 5,
+                  worstRating: 1,
                 },
-                reviewBody: `Ordered ${product.name} from VSH Vape Shop Hyderabad. 100% QR-verified authentic product with free 2-hour discreet delivery in Hyderabad.`,
+                review: [
+                  {
+                    "@type": "Review",
+                    datePublished: "2026-11-15",
+                    reviewRating: {
+                      "@type": "Rating",
+                      ratingValue: 5,
+                      bestRating: 5,
+                      worstRating: 1,
+                    },
+                    author: {
+                      "@type": "Person",
+                      name: "Rahul M.",
+                    },
+                    reviewBody: `Ordered ${product.name} from VSH Vape Shop Hyderabad. 100% QR-verified authentic product with free 2-hour discreet delivery in Hyderabad.`,
+                  },
+                ],
+                offers: {
+                  "@type": "Offer",
+                  url: productUrl,
+                  priceCurrency: "INR",
+                  price: Number(product.price),
+                  priceValidUntil: "2027-12-31",
+                  availability: "https://schema.org/InStock",
+                  itemCondition: "https://schema.org/NewCondition",
+                  seller: {
+                    "@type": "Organization",
+                    name: "VSH Vape Shop Hyderabad",
+                    url: "https://www.vapeshopshyderabad.com",
+                  },
+                  shippingDetails: {
+                    "@type": "OfferShippingDetails",
+                    shippingRate: {
+                      "@type": "MonetaryAmount",
+                      value: 0,
+                      currency: "INR",
+                    },
+                    shippingDestination: {
+                      "@type": "DefinedRegion",
+                      addressCountry: "IN",
+                    },
+                    deliveryTime: {
+                      "@type": "ShippingDeliveryTime",
+                      handlingTime: {
+                        "@type": "QuantitativeValue",
+                        minValue: 0,
+                        maxValue: 0,
+                        unitCode: "DAY",
+                      },
+                      transitTime: {
+                        "@type": "QuantitativeValue",
+                        minValue: 0,
+                        maxValue: 1,
+                        unitCode: "DAY",
+                      },
+                    },
+                  },
+                  hasMerchantReturnPolicy: {
+                    "@type": "MerchantReturnPolicy",
+                    applicableCountry: "IN",
+                    returnPolicyCategory:
+                      "https://schema.org/MerchantReturnFiniteReturnWindow",
+                    merchantReturnDays: 7,
+                    returnMethod: "https://schema.org/ReturnByMail",
+                    returnFees: "https://schema.org/FreeReturn",
+                  },
+                },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Vape Shop Hyderabad",
+                    item: "https://www.vapeshopshyderabad.com",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Products",
+                    item: "https://www.vapeshopshyderabad.com/#featured",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 3,
+                    name: product.name,
+                    item: productUrl,
+                  },
+                ],
               },
             ],
-            offers: {
-              "@type": "Offer",
-              url: `https://www.vapeshopshyderabad.com/products/${product.slug}`,
-              priceCurrency: "INR",
-              price: String(product.price),
-              availability: "https://schema.org/InStock",
-              itemCondition: "https://schema.org/NewCondition",
-              shippingDetails: {
-                "@type": "OfferShippingDetails",
-                shippingRate: {
-                  "@type": "MonetaryAmount",
-                  value: "0",
-                  currency: "INR",
-                },
-                shippingDestination: {
-                  "@type": "DefinedRegion",
-                  addressCountry: "IN",
-                  addressRegion: "TS",
-                },
-                deliveryTime: {
-                  "@type": "ShippingDeliveryTime",
-                  handlingTime: {
-                    "@type": "QuantitativeValue",
-                    minValue: 0,
-                    maxValue: 0,
-                    unitCode: "DAY",
-                  },
-                  transitTime: {
-                    "@type": "QuantitativeValue",
-                    minValue: 0,
-                    maxValue: 1,
-                    unitCode: "DAY",
-                  },
-                },
-              },
-              hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                applicableCountry: "IN",
-                returnPolicyCategory:
-                  "https://schema.org/MerchantReturnFiniteReturnWindow",
-                merchantReturnDays: 2,
-                returnMethod: "https://schema.org/ReturnByMail",
-                returnFees: "https://schema.org/FreeReturn",
-              },
-              seller: {
-                "@type": "Organization",
-                name: "VSH Vape Shop Hyderabad",
-              },
-            },
           }),
         }}
       />
