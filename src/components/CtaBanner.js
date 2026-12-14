@@ -8,6 +8,7 @@ import {
 } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiArrowRight } from "react-icons/fi";
+import { useShop } from "@/context/ShopContext";
 
 const perks = [
   { Icon: MdLocalShipping, label: "Free Delivery on All Orders" },
@@ -16,6 +17,8 @@ const perks = [
 ];
 
 export default function CtaBanner() {
+  const { getWhatsappHref } = useShop();
+  const waMessage = "Hi, I want to order from VSH Vape Shop Hyderabad";
   return (
     <section
       aria-labelledby="cta-heading"
@@ -72,7 +75,9 @@ export default function CtaBanner() {
             </p>
 
             <a
-              href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
+              href={getWhatsappHref(waMessage)}
+              data-whatsapp-link
+              data-whatsapp-text={waMessage}
               target="_blank"
               rel="noopener noreferrer"
               className="vsh-cta-wa-btn"

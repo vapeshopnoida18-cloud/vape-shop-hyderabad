@@ -6,6 +6,7 @@ import {
   MdVerified,
 } from "react-icons/md";
 import { FaAward, FaWhatsapp } from "react-icons/fa";
+import { useShop } from "@/context/ShopContext";
 
 const announcements = [
   {
@@ -37,7 +38,7 @@ const announcements = [
     Icon: FaWhatsapp,
     highlight: "Need Help? Order on WhatsApp",
     text: " – Instant Confirmation & Live Order Tracking",
-    href: "https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad",
+    whatsappMessage: "Hi, I want to order from VSH Vape Shop Hyderabad",
   },
 ];
 
@@ -45,6 +46,7 @@ const announcements = [
 const items = [...announcements, ...announcements];
 
 export default function AnnouncementBar() {
+  const { getWhatsappHref } = useShop();
   return (
     <aside
       aria-label="VSH Vape Shop Hyderabad announcements and delivery offers"
@@ -75,10 +77,12 @@ export default function AnnouncementBar() {
             </>
           );
 
-          return item.href ? (
+          return item.whatsappMessage ? (
             <a
               key={i}
-              href={item.href}
+              href={getWhatsappHref(item.whatsappMessage)}
+              data-whatsapp-link
+              data-whatsapp-text={item.whatsappMessage}
               target="_blank"
               rel="noopener noreferrer"
               className="vsh-announcement-item vsh-announcement-link"

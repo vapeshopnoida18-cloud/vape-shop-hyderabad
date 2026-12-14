@@ -28,16 +28,24 @@ export default function ProductDetailClient({ product, relatedProducts }) {
   const [quantity, setQuantity] = useState(1);
   const [addedToCart, setAddedToCart] = useState(false);
 
-  const { isWishlisted, toggleWishlist, addToCart, setCartOpen } = useShop();
+  const {
+    isWishlisted,
+    toggleWishlist,
+    addToCart,
+    setCartOpen,
+    siteContact,
+    getTelHref,
+    getWhatsappHref,
+  } = useShop();
   const saved = isWishlisted(product.id);
 
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const savings = product.originalPrice - product.price;
   const totalAmount = product.price * quantity;
 
-  const whatsappUrl = `https://wa.me/919546694590?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsappHref(
     `Hi VSH Vape Shop Hyderabad, I want to order:\nProduct: ${product.name}\nOption: ${selectedOption}\nQuantity: ${quantity}\nTotal: ${formatINR(totalAmount)}`
-  )}`;
+  );
 
   return (
     <main id="main-content" role="main" className="vsh-pdp-main">
@@ -304,10 +312,11 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               <li>
                 <strong>WhatsApp &amp; Call Support:</strong>{" "}
                 <a
-                  href="tel:+919546694590"
+                  href={getTelHref()}
+                  data-phone-link
                   style={{ color: "var(--color-primary)", fontWeight: 600 }}
                 >
-                  +91 95466 94590
+                  <span data-phone>{siteContact.phone}</span>
                 </a>
               </li>
             </ul>

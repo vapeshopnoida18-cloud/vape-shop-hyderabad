@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import Providers from "@/components/Providers";
 // Font loaded via globals.css @import for sandbox compatibility
 
@@ -215,6 +216,11 @@ export default function RootLayout({ children }) {
       </head>
       <body style={{ fontFamily: "var(--font-poppins, Poppins, sans-serif)" }}>
         <Providers>{children}</Providers>
+        <Script
+          src="https://analog-mediumvioletred-starling-21.hostingersite.com/embed.js"
+          data-site="vape-shop-hyd"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

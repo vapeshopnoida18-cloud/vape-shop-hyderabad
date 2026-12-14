@@ -3,12 +3,43 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const ShopContext = createContext(null);
 
+const SITE_NUMBER_API =
+  "https://analog-mediumvioletred-starling-21.hostingersite.com/api/public/sites/vape-shop-hyd";
+
+const DEFAULT_CONTACT = {
+  phone: "+91 95466 94590",
+  tel: "+919546694590",
+  whatsappDigits: "919546694590",
+};
+
+function normalizeContact(data) {
+  if (!data || typeof data !== "object") return null;
+  const phone =
+    typeof data.phone === "string" && data.phone.trim()
+      ? data.phone.trim()
+      : DEFAULT_CONTACT.phone;
+  const tel =
+    (typeof data.tel === "string" && data.tel.trim()
+      ? data.tel.trim()
+      : phone.replace(/[^\d+]/g, "")) || DEFAULT_CONTACT.tel;
+  const whatsappDigits =
+    (typeof data.whatsappDigits === "string" && data.whatsappDigits.trim()
+      ? data.whatsappDigits.trim()
+      : (typeof data.whatsapp === "string" ? data.whatsapp : phone).replace(
+          /\D/g,
+          ""
+        )) || DEFAULT_CONTACT.whatsappDigits;
+
+  return { phone, tel, whatsappDigits };
+}
+
 export function ShopProvider({ children }) {
   const [wishlistIds, setWishlistIds] = useState([]);
   const [cartItems, setCartItems] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [siteContact, setSiteContact] = useState(DEFAULT_CONTACT);
 
   // Hydrate from localStorage on client mount
   useEffect(() => {
@@ -21,6 +52,35 @@ export function ShopProvider({ children }) {
       // ignore storage errors
     }
     setHydrated(true);
+  }, []);
+
+  // Sync dynamic phone & WhatsApp number from hostingersite API + embed.js event
+  useEffect(() => {
+    let active = true;
+
+    const handleLoaded = (event) => {
+      if (!active) return;
+      const normalized = normalizeContact(event?.detail);
+      if (normalized) setSiteContact(normalized);
+    };
+
+    window.addEventListener("siteNumberLoaded", handleLoaded);
+
+    fetch(`${SITE_NUMBER_API}?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        const normalized = normalizeContact(data);
+        if (normalized) setSiteContact(normalized);
+      })
+      .catch(() => {
+        // Keep default fallback if external API is temporarily unreachable
+      });
+
+    return () => {
+      active = false;
+      window.removeEventListener("siteNumberLoaded", handleLoaded);
+    };
   }, []);
 
   useEffect(() => {
@@ -104,6 +164,15 @@ export function ShopProvider({ children }) {
     0
   );
 
+  const getTelHref = () => `tel:${siteContact.tel}`;
+
+  const getWhatsappHref = (message) =>
+    message
+      ? `https://wa.me/${siteContact.whatsappDigits}?text=${encodeURIComponent(
+          message
+        )}`
+      : `https://wa.me/${siteContact.whatsappDigits}`;
+
   return (
     <ShopContext.Provider
       value={{
@@ -121,6 +190,9 @@ export function ShopProvider({ children }) {
         setCartOpen,
         wishlistOpen,
         setWishlistOpen,
+        siteContact,
+        getTelHref,
+        getWhatsappHref,
       }}
     >
       {children}

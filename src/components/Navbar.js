@@ -45,6 +45,8 @@ export default function Navbar() {
     setCartOpen,
     wishlistOpen,
     setWishlistOpen,
+    siteContact,
+    getWhatsappHref,
   } = useShop();
 
   useEffect(() => {
@@ -79,14 +81,15 @@ export default function Navbar() {
 
   const wishlistedProducts = products.filter((p) => wishlistIds.includes(p.id));
 
-  const cartWhatsappUrl = `https://wa.me/919546694590?text=${encodeURIComponent(
+  const cartWhatsappUrl = getWhatsappHref(
     `Hi VSH Vape Shop Hyderabad, I want to order:\n${cartItems
       .map(
         (item, idx) =>
           `${idx + 1}. ${item.name} (${item.option}) x ${item.quantity} = ${formatINR(item.price * item.quantity)}`
       )
       .join("\n")}\nTotal: ${formatINR(cartSubtotal)} (Free Hyderabad Delivery)`
-  )}`;
+  );
+  const navWhatsappMsg = "Hi, I want to order vapes from VSH Vape Shop Hyderabad";
 
   return (
     <>
@@ -255,7 +258,9 @@ export default function Navbar() {
 
             {/* WhatsApp CTA - Full button on desktop, icon-only on mobile */}
             <a
-              href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20vapes%20from%20VSH%20Vape%20Shop%20Hyderabad"
+              href={getWhatsappHref(navWhatsappMsg)}
+              data-whatsapp-link
+              data-whatsapp-text={navWhatsappMsg}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Order on WhatsApp"
@@ -358,7 +363,9 @@ export default function Navbar() {
               ))}
               <li style={{ marginTop: "10px" }}>
                 <a
-                  href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20vapes%20from%20VSH%20Vape%20Shop%20Hyderabad"
+                  href={getWhatsappHref(navWhatsappMsg)}
+                  data-whatsapp-link
+                  data-whatsapp-text={navWhatsappMsg}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-gold"

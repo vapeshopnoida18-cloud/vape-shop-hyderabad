@@ -13,6 +13,7 @@ import {
 } from "react-icons/md";
 import { FaAward, FaShieldAlt, FaWhatsapp } from "react-icons/fa";
 import { FiExternalLink } from "react-icons/fi";
+import { useShop } from "@/context/ShopContext";
 
 const trustHighlights = [
   {
@@ -101,6 +102,10 @@ const localKeywords = [
 
 export default function Footer() {
   const year = 2026;
+  const { siteContact, getWhatsappHref } = useShop();
+  const waOrderMsg = "Hi, I want to order from VSH Vape Shop Hyderabad";
+  const waDirectMsg = "Hi, I want to order vapes in Hyderabad";
+  const waSupportMsg = "Hi, I need support from VSH Vape Shop Hyderabad";
 
   return (
     <footer
@@ -187,7 +192,9 @@ export default function Footer() {
               </div>
 
               <a
-                href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
+                href={getWhatsappHref(waOrderMsg)}
+                data-whatsapp-link
+                data-whatsapp-text={waOrderMsg}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="vsh-footer-info-row vsh-footer-wa-link"
@@ -197,7 +204,10 @@ export default function Footer() {
                   aria-hidden="true"
                   className="vsh-footer-info-icon"
                 />
-                <span>WhatsApp: +91 95466 94590 (Instant Order)</span>
+                <span>
+                  WhatsApp: <span data-phone>{siteContact.phone}</span> (Instant
+                  Order)
+                </span>
               </a>
 
               <div className="vsh-footer-info-row">
@@ -212,7 +222,9 @@ export default function Footer() {
             </address>
 
             <a
-              href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20vapes%20in%20Hyderabad"
+              href={getWhatsappHref(waDirectMsg)}
+              data-whatsapp-link
+              data-whatsapp-text={waDirectMsg}
               target="_blank"
               rel="noopener noreferrer"
               className="vsh-footer-cta-btn"
@@ -292,7 +304,9 @@ export default function Footer() {
             </div>
 
             <a
-              href="https://wa.me/919546694590?text=Hi%2C%20I%20need%20support%20from%20VSH%20Vape%20Shop%20Hyderabad"
+              href={getWhatsappHref(waSupportMsg)}
+              data-whatsapp-link
+              data-whatsapp-text={waSupportMsg}
               target="_blank"
               rel="noopener noreferrer"
               className="vsh-footer-support-link"

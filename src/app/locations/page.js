@@ -12,6 +12,10 @@ import { FaWhatsapp } from "react-icons/fa";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  DynamicPhoneText,
+  DynamicWhatsAppLink,
+} from "@/components/DynamicContact";
 import { hyderabadLocations } from "@/data/locations";
 
 export const metadata = {
@@ -148,15 +152,15 @@ export default function LocationsPage() {
               <Link href="/#featured" className="btn btn-primary btn-sm">
                 Shop All Vapes &amp; Pod Kits
               </Link>
-              <a
-                href="https://wa.me/919546694590?text=Hi%20VSH%20Vape%20Shop%20Hyderabad%2C%20I%20want%20to%20place%20an%20order."
-                target="_blank"
-                rel="noopener noreferrer"
+              <DynamicWhatsAppLink
+                message="Hi VSH Vape Shop Hyderabad, I want to place an order."
                 className="btn btn-gold btn-sm"
               >
                 <FaWhatsapp aria-hidden="true" />
-                <span>Order on WhatsApp (+91 95466 94590)</span>
-              </a>
+                <span>
+                  Order on WhatsApp (<DynamicPhoneText />)
+                </span>
+              </DynamicWhatsAppLink>
             </div>
           </header>
 
@@ -211,17 +215,13 @@ export default function LocationsPage() {
                         <span>Explore Hub</span>
                         <MdChevronRight aria-hidden="true" />
                       </Link>
-                      <a
-                        href={`https://wa.me/919546694590?text=${encodeURIComponent(
-                          `Hi VSH Vape Shop Hyderabad, I want free express delivery in ${loc.name}.`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Order on WhatsApp for ${loc.name} delivery`}
+                      <DynamicWhatsAppLink
+                        message={`Hi VSH Vape Shop Hyderabad, I want free express delivery in ${loc.name}.`}
+                        ariaLabel={`Order on WhatsApp for ${loc.name} delivery`}
                         className="vsh-loc-wa-btn"
                       >
                         <FaWhatsapp aria-hidden="true" />
-                      </a>
+                      </DynamicWhatsAppLink>
                     </div>
                   </article>
                 </li>

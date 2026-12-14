@@ -1,13 +1,19 @@
 "use client";
 import { FaWhatsapp } from "react-icons/fa";
+import { useShop } from "@/context/ShopContext";
 
 export default function FloatingWhatsApp() {
+  const { siteContact, getWhatsappHref } = useShop();
+  const waMessage = "Hi VSH Vape Shop Hyderabad, I want to place an order.";
+
   return (
     <a
-      href="https://wa.me/919546694590?text=Hi%20VSH%20Vape%20Shop%20Hyderabad%2C%20I%20want%20to%20place%20an%20order."
+      href={getWhatsappHref(waMessage)}
+      data-whatsapp-link
+      data-whatsapp-text={waMessage}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat and order on WhatsApp (+91 95466 94590)"
+      aria-label={`Chat and order on WhatsApp (${siteContact.phone})`}
       className="vsh-wa-float"
     >
       <span aria-hidden="true" className="vsh-wa-online-dot" />

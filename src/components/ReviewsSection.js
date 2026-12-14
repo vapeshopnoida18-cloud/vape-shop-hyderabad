@@ -7,6 +7,7 @@ import {
   MdVerified,
 } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
+import { useShop } from "@/context/ShopContext";
 
 const reviews = [
   {
@@ -183,6 +184,8 @@ function StarRow() {
 
 export default function ReviewsSection() {
   const [showAll, setShowAll] = useState(false);
+  const { getWhatsappHref } = useShop();
+  const waMessage = "Hi, I want to order from VSH Vape Shop Hyderabad";
 
   const visibleReviews = showAll ? reviews : reviews.slice(0, 6);
   const remainingCount = reviews.length - 6;
@@ -284,7 +287,9 @@ export default function ReviewsSection() {
           </button>
 
           <a
-            href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
+            href={getWhatsappHref(waMessage)}
+            data-whatsapp-link
+            data-whatsapp-text={waMessage}
             target="_blank"
             rel="noopener noreferrer"
             className="vsh-rev-wa-btn"

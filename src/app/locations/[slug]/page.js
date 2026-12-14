@@ -11,6 +11,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DynamicWhatsAppLink } from "@/components/DynamicContact";
 import { hyderabadLocations } from "@/data/locations";
 import { formatINR, products } from "@/data/products";
 
@@ -128,17 +129,13 @@ export default async function LocationHubPage({ params }) {
             </div>
 
             <div className="vsh-hub-ctas">
-              <a
-                href={`https://wa.me/919546694590?text=${encodeURIComponent(
-                  `Hi VSH Vape Shop Hyderabad, I want free express delivery in ${loc.name} (${loc.pincodes[0]}).`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <DynamicWhatsAppLink
+                message={`Hi VSH Vape Shop Hyderabad, I want free express delivery in ${loc.name} (${loc.pincodes[0]}).`}
                 className="btn btn-primary"
               >
                 <FaWhatsapp aria-hidden="true" />
                 <span>Order in {loc.name} via WhatsApp</span>
-              </a>
+              </DynamicWhatsAppLink>
               <Link href="/#featured" className="btn btn-outline-gold">
                 <MdBolt aria-hidden="true" />
                 <span>Browse All {products.length} Products</span>

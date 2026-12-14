@@ -6,6 +6,7 @@ import { FiArrowRight } from "react-icons/fi";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DynamicWhatsAppLink } from "@/components/DynamicContact";
 import { blogPosts } from "@/data/blogs";
 
 export async function generateStaticParams() {
@@ -133,15 +134,13 @@ export default async function BlogDetailPage({ params }) {
                     <MdBolt aria-hidden="true" />
                     <span>Free 45–120 Min Delivery across Hyderabad</span>
                   </span>
-                  <a
-                    href="https://wa.me/919546694590?text=Hi%2C%20I%20read%20your%20Hyderabad%20vape%20guide%20and%20want%20to%20order."
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <DynamicWhatsAppLink
+                    message="Hi, I read your Hyderabad vape guide and want to order."
                     className="vsh-post-wa-btn"
                   >
                     <FaWhatsapp aria-hidden="true" />
                     <span>Order on WhatsApp</span>
-                  </a>
+                  </DynamicWhatsAppLink>
                 </div>
               </aside>
             </article>

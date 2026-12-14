@@ -7,6 +7,7 @@ import {
   MdVerifiedUser,
 } from "react-icons/md";
 import { FaAward } from "react-icons/fa";
+import { useShop } from "@/context/ShopContext";
 
 const highlights = [
   {
@@ -32,6 +33,8 @@ const highlights = [
 ];
 
 export default function StoreHighlights() {
+  const { siteContact, getWhatsappHref } = useShop();
+  const waMessage = "Hi, I want to order from VSH Vape Shop Hyderabad";
   return (
     <section
       id="about"
@@ -97,12 +100,14 @@ export default function StoreHighlights() {
                 Shop Best Selling Vapes
               </Link>
               <a
-                href="https://wa.me/919546694590?text=Hi%2C%20I%20want%20to%20order%20from%20VSH%20Vape%20Shop%20Hyderabad"
+                href={getWhatsappHref(waMessage)}
+                data-whatsapp-link
+                data-whatsapp-text={waMessage}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-gold btn-sm"
               >
-                Order on WhatsApp (+91 95466 94590)
+                Order on WhatsApp (<span data-phone>{siteContact.phone}</span>)
               </a>
             </div>
           </div>

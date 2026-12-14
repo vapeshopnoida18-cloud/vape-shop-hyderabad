@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { MdExpandMore } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
+import { useShop } from "@/context/ShopContext";
 
 const faqs = [
   {
@@ -44,6 +45,8 @@ const faqs = [
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
+  const { getWhatsappHref } = useShop();
+  const waMessage = "Hi, I have a question about VSH Vape Shop Hyderabad";
 
   return (
     <section
@@ -114,7 +117,9 @@ export default function FaqSection() {
             Still have questions about vapes or delivery in Hyderabad?
           </p>
           <a
-            href="https://wa.me/919546694590?text=Hi%2C%20I%20have%20a%20question%20about%20VSH%20Vape%20Shop%20Hyderabad"
+            href={getWhatsappHref(waMessage)}
+            data-whatsapp-link
+            data-whatsapp-text={waMessage}
             target="_blank"
             rel="noopener noreferrer"
             className="vsh-faq-wa-btn"
