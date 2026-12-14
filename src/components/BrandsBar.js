@@ -4,6 +4,8 @@ import { MdVerified } from "react-icons/md";
 import { FaAward } from "react-icons/fa";
 
 const brands = [
+  { name: "IQOS TEREA", tag: "Heated Sticks", href: "#featured" },
+  { name: "IQOS ILUMA", tag: "Smartcore Kits", href: "#featured" },
   { name: "Elfbar", tag: "Disposables", href: "#featured" },
   { name: "Lost Mary", tag: "Smart Vapes", href: "#featured" },
   { name: "Nasty", tag: "E-Liquids & Vapes", href: "#featured" },

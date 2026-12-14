@@ -29,9 +29,11 @@ export async function generateMetadata({ params }) {
     description: `${product.description} Order online at VSH Vape Shop Hyderabad with free 2-hour delivery, UPI & Cash on Delivery.`,
     keywords: [
       `${product.name} Hyderabad`,
+      `buy ${product.name.toLowerCase()} hyderabad`,
       `buy ${product.name} online hyderabad`,
       `buy ${product.brand} Hyderabad`,
       "vape shop hyderabad",
+      "vape store hyderabad",
       "free vape delivery hyderabad",
       product.category,
     ],
@@ -71,9 +73,21 @@ export default async function ProductDetailPage({ params }) {
     notFound();
   }
 
-  const relatedProducts = products
-    .filter((p) => p.id !== product.id)
-    .slice(0, 4);
+  const sameCategoryOrBrand = products.filter(
+    (p) =>
+      p.id !== product.id &&
+      (p.category === product.category || p.brand === product.brand)
+  );
+  const fallbackProducts = products.filter(
+    (p) =>
+      p.id !== product.id &&
+      p.category !== product.category &&
+      p.brand !== product.brand
+  );
+  const relatedProducts = [...sameCategoryOrBrand, ...fallbackProducts].slice(
+    0,
+    4
+  );
 
   const productUrl = `https://www.vapeshopshyderabad.com/products/${product.slug}`;
   const productImageUrl = `https://www.vapeshopshyderabad.com${product.image}`;

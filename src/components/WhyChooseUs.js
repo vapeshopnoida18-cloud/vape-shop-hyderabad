@@ -5,9 +5,12 @@ import { MdLocalShipping, MdSearch, MdVerified } from "react-icons/md";
 const trendingQueries = [
   { label: "vape shop hyderabad", href: "/#featured" },
   { label: "best vape shop in hyderabad", href: "/#featured" },
+  { label: "vape shop near me hyderabad", href: "/locations" },
   { label: "buy vapes online hyderabad", href: "/#featured" },
   { label: "free vape delivery hyderabad", href: "/locations" },
   { label: "disposable vapes hyderabad", href: "/#featured" },
+  { label: "iqos terea hyderabad", href: "/products/iqos-terea-amber" },
+  { label: "iqos iluma hyderabad", href: "/products/iqos-iluma-i-prime-heated-tobacco-kit" },
   { label: "elfbar bc5000 hyderabad", href: "/products/elfbar-bc5000-disposable-vape-grape-energy" },
   { label: "lost mary hyderabad", href: "/products/lost-mary-mt35000-turbo-pineapple-lime" },
   { label: "iget bar hyderabad", href: "/products/iget-10000-puffs-disposable-pod-device" },
@@ -54,6 +57,10 @@ const productGuide = [
   {
     title: "3. Nicotine Salts & E-Liquids",
     desc: "Imported 20mg to 50mg nic salts and freebase juices from Nasty and Pod Salt for a smooth, balanced throat hit.",
+  },
+  {
+    title: "4. IQOS ILUMA & TEREA Heated Tobacco",
+    desc: "Original bladeless IQOS ILUMA kits and sealed TEREA stick cartons (Amber, Bronze, Purple Wave, Turquoise, Sun Pearl, Yellow, Zing Wave, Summer Wave, Silver).",
   },
 ];
 

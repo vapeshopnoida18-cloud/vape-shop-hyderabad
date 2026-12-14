@@ -54,8 +54,9 @@ export default function FeaturedProducts() {
           </h2>
 
           <p className="vsh-products-subtitle">
-            Official Elfbar, Nasty, Lost Mary, Uwell Caliburn &amp; Vaporesso
-            devices with free same-day delivery across Hyderabad.
+            Official IQOS TEREA, IQOS ILUMA, Elfbar, Nasty, Lost Mary, Uwell
+            Caliburn &amp; Vaporesso devices with free same-day delivery across
+            Hyderabad.
           </p>
 
           {/* Category Filter Tabs */}

@@ -16,7 +16,7 @@ import { blogPosts } from "@/data/blogs";
 export const metadata = {
   title: "Sitemap | VSH Vape Shop Hyderabad – All Pages, Locations & Products",
   description:
-    "Complete HTML sitemap for VSH Vape Shop Hyderabad. Browse all 45 authentic vape products, 12 Hyderabad express delivery hubs, and 12 vaping guides.",
+    `Complete HTML sitemap for VSH Vape Shop Hyderabad. Browse all ${products.length} authentic vape products, ${hyderabadLocations.length} Hyderabad express delivery hubs, and ${blogPosts.length} vaping guides.`,
   alternates: {
     canonical: "https://www.vapeshopshyderabad.com/sitemap",
   },

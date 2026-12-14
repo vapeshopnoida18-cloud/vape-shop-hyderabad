@@ -38,6 +38,7 @@ const trustHighlights = [
 ];
 
 const categoryLinks = [
+  { label: "IQOS ILUMA & TEREA Sticks", href: "/#featured" },
   { label: "Disposable Vapes Hyderabad", href: "/#featured" },
   { label: "Smart Screen Vapes", href: "/#featured" },
   { label: "Refillable Pod Systems", href: "/#featured" },
@@ -56,6 +57,7 @@ const hyderabadAreas = [
 ];
 
 const officialBrands = [
+  { name: "IQOS TEREA", href: "/#featured" },
   { name: "Elfbar", href: "/#featured" },
   { name: "Lost Mary", href: "/#featured" },
   { name: "Nasty", href: "/#featured" },
@@ -89,6 +91,8 @@ const localKeywords = [
   { tag: "#vaporessohyderabad", href: "/products/vaporesso-xros-3-mini-pod-kit-1000mah" },
   { tag: "#igetbarhyderabad", href: "/products/iget-10000-puffs-disposable-pod-device" },
   { tag: "#nicsaltshyderabad", href: "/products/pod-salt-classic-tobacco-nic-salt-30ml-uk" },
+  { tag: "#iqostereahyderabad", href: "/products/iqos-terea-amber" },
+  { tag: "#iqosilumahyderabad", href: "/products/iqos-iluma-i-prime-heated-tobacco-kit" },
   { tag: "#vapebloghyderabad", href: "/blog" },
   { tag: "#freedeliveryvapehyderabad", href: "/locations" },
   { tag: "#samedayvapedeliveryhyderabad", href: "/locations" },

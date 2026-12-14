@@ -16,7 +16,7 @@ export const metadata = {
   title:
     "Vape Shop Hyderabad | #1 Online Vape Store in Hyderabad – Free 2-Hr Delivery",
   description:
-    "Vape Shop Hyderabad (VSH) — Hyderabad's #1 vape shop for 100% QR-verified disposable vapes, pod systems, IQOS ILUMA, e-liquids & nic salts. Order online with free 2-hour discreet delivery & Cash on Delivery across Hyderabad.",
+    "Vape Shop Hyderabad (VSH) — Hyderabad's #1 vape shop for 100% QR-verified disposable vapes, pod systems, IQOS ILUMA & TEREA sticks, e-liquids & nic salts. Order online with free 2-hour discreet delivery & Cash on Delivery across Hyderabad.",
   keywords: [
     "vape shop hyderabad",
     "best vape shop in hyderabad",
@@ -26,6 +26,8 @@ export const metadata = {
     "buy vapes in hyderabad",
     "vape delivery hyderabad",
     "disposable vapes hyderabad",
+    "iqos terea hyderabad",
+    "iqos iluma hyderabad",
   ],
   alternates: {
     canonical: "https://www.vapeshopshyderabad.com",
@@ -38,7 +40,25 @@ export const metadata = {
     title:
       "Vape Shop Hyderabad | #1 Online Vape Store in Hyderabad – Free 2-Hr Delivery",
     description:
-      "VSH Vape Shop Hyderabad — Buy 100% QR-verified Elfbar, Lost Mary, iGET, IQOS ILUMA, Uwell Caliburn & Vaporesso in Hyderabad with free 2-hour doorstep delivery & COD.",
+      "VSH Vape Shop Hyderabad — Buy 100% QR-verified Elfbar, Lost Mary, iGET, IQOS ILUMA & TEREA sticks, Uwell Caliburn & Vaporesso in Hyderabad with free 2-hour doorstep delivery & COD.",
+    images: [
+      {
+        url: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+        width: 1200,
+        height: 630,
+        alt: "VSH Vape Shop Hyderabad",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Vape Shop Hyderabad | #1 Online Vape Store in Hyderabad – Free 2-Hr Delivery",
+    description:
+      "VSH Vape Shop Hyderabad — Buy 100% QR-verified Elfbar, Lost Mary, iGET, IQOS ILUMA & TEREA sticks, Uwell Caliburn & Vaporesso in Hyderabad with free 2-hour doorstep delivery & COD.",
+    images: [
+      "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
+    ],
   },
 };
 

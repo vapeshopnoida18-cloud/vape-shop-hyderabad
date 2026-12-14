@@ -31,6 +31,8 @@ export const metadata = {
     "iget vape hyderabad",
     "iget move b50000 hyderabad",
     "iqos iluma hyderabad",
+    "iqos terea hyderabad",
+    "iqos terea sticks hyderabad",
     "caliburn hyderabad",
     "vgod hyderabad",
     "nasty juice hyderabad",
@@ -78,7 +80,7 @@ export const metadata = {
     ],
   },
   verification: {
-    google: "",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   },
 };
 
@@ -108,10 +110,18 @@ export default function RootLayout({ children }) {
                     "Vape Shops Hyderabad",
                     "Vape Store Hyderabad",
                   ],
+                  description:
+                    "Official online store for VSH Vape Shop Hyderabad — 100% QR-verified disposable vapes, pod systems, IQOS ILUMA & TEREA sticks, and nic salts with free 2-hour delivery across Hyderabad.",
                   url: "https://www.vapeshopshyderabad.com",
                   inLanguage: "en-IN",
                   publisher: {
                     "@id": "https://www.vapeshopshyderabad.com/#store",
+                  },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target:
+                      "https://www.vapeshopshyderabad.com/#featured?q={search_term_string}",
+                    "query-input": "required name=search_term_string",
                   },
                 },
                 {
@@ -120,12 +130,21 @@ export default function RootLayout({ children }) {
                   name: "VSH Vape Shop Hyderabad",
                   alternateName: "Vape Shop Hyderabad",
                   description:
-                    "Hyderabad's #1 premium vape shop. We stock 100% QR-verified disposable vapes, pod systems, IQOS ILUMA kits, e-liquids, nic salts and accessories with free 2-hour delivery across Hyderabad.",
+                    "Hyderabad's #1 premium vape shop. We stock 100% QR-verified disposable vapes, pod systems, IQOS ILUMA kits, IQOS TEREA sticks, e-liquids, nic salts and accessories with free 2-hour delivery across Hyderabad.",
                   url: "https://www.vapeshopshyderabad.com",
                   logo: "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
                   image:
                     "https://www.vapeshopshyderabad.com/VSH%20Vape%20Shop%20Hyderabad%20Logo.png",
                   telephone: "+91-9546694590",
+                  hasMap: "https://maps.google.com/?q=17.4156,78.4347",
+                  knowsAbout: [
+                    "Disposable Vapes",
+                    "Pod Systems",
+                    "IQOS ILUMA",
+                    "IQOS TEREA Sticks",
+                    "Nicotine Salts",
+                    "Replacement Coils & Pods",
+                  ],
                   contactPoint: {
                     "@type": "ContactPoint",
                     telephone: "+91-9546694590",

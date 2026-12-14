@@ -33,6 +33,10 @@ const faqs = [
     a: "Our express Hyderabad dispatch delivers within 45 minutes to 2 hours in central zones like Banjara Hills, Jubilee Hills, Madhapur, HITEC City, and Gachibowli, with same-day delivery citywide.",
   },
   {
+    q: "Do you sell IQOS ILUMA devices and IQOS TEREA sticks in Hyderabad?",
+    a: "Yes. VSH Vape Shop Hyderabad stocks 100% sealed IQOS ILUMA i Prime and One kits along with all popular IQOS TEREA flavours—Amber, Bronze, Purple Wave, Silver, Turquoise, Sun Pearl, Yellow, Zing Wave, and Summer Wave—with free 2-hour Hyderabad delivery.",
+  },
+  {
     q: "What is the age requirement and return policy at VSH Vape Shop?",
     a: "VSH strictly serves adult smokers and vapers aged 21+ only. We offer a 7-day replacement guarantee for any sealed manufacturing defect—simply message our WhatsApp support team with your order details.",
   },
