@@ -154,6 +154,7 @@ export default async function ProductDetailPage({ params }) {
                   url: productUrl,
                   priceCurrency: "INR",
                   price: Number(product.price),
+                  validFrom: "2026-01-01T00:00:00+05:30",
                   priceValidUntil: "2027-12-31",
                   availability: "https://schema.org/InStock",
                   itemCondition: "https://schema.org/NewCondition",

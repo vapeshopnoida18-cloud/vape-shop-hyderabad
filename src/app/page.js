@@ -63,7 +63,7 @@ export const metadata = {
 };
 
 export default function Home() {
-  const featuredList = products.slice(0, 12);
+  const catalogList = products;
 
   return (
     <>
@@ -114,9 +114,9 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "ItemList",
             name: "Best Selling Vapes at Vape Shop Hyderabad",
-            itemListOrder: "https://schema.org/ItemListOrderDescending",
-            numberOfItems: featuredList.length,
-            itemListElement: featuredList.map((p, idx) => ({
+            itemListOrder: "https://schema.org/ItemListOrderAscending",
+            numberOfItems: catalogList.length,
+            itemListElement: catalogList.map((p, idx) => ({
               "@type": "ListItem",
               position: idx + 1,
               name: p.name,

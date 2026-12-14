@@ -66,7 +66,7 @@ export default function CategoriesSection() {
             <span style={{ color: "var(--color-primary)" }}>Hyderabad</span>
           </h2>
           <p>
-            From disposables to advanced mods, we stock Hyderabad's widest
+            From disposables to advanced mods, we stock Hyderabad&apos;s widest
             range of vaping products — all 100% authentic.
           </p>
         </header>

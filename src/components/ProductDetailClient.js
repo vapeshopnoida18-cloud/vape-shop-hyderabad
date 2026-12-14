@@ -355,6 +355,34 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                 on Delivery on every order.
               </li>
             </ul>
+
+            <p className="vsh-pdp-tax-note" style={{ marginTop: "14px" }}>
+              Express delivery hubs:{" "}
+              <Link href="/locations/banjara-hills" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                Banjara Hills
+              </Link>
+              ,{" "}
+              <Link href="/locations/jubilee-hills" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                Jubilee Hills
+              </Link>
+              ,{" "}
+              <Link href="/locations/madhapur" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                Madhapur
+              </Link>
+              ,{" "}
+              <Link href="/locations/hitec-city" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                HITEC City
+              </Link>
+              ,{" "}
+              <Link href="/locations/gachibowli" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                Gachibowli
+              </Link>{" "}
+              &amp;{" "}
+              <Link href="/locations" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                all Hyderabad areas
+              </Link>
+              .
+            </p>
           </article>
 
           {/* Right: Specifications Table */}

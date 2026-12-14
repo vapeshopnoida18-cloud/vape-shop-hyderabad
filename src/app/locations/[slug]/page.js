@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   MdAccessTime,
@@ -61,13 +62,37 @@ export async function generateMetadata({ params }) {
 
 export default async function LocationHubPage({ params }) {
   const { slug } = await params;
-  const loc = hyderabadLocations.find((l) => l.slug === slug);
+  const locIndex = hyderabadLocations.findIndex((l) => l.slug === slug);
+  const loc = locIndex >= 0 ? hyderabadLocations[locIndex] : null;
 
   if (!loc) {
     notFound();
   }
 
-  const topProducts = products.slice(0, 4);
+  const startOffset = (locIndex * 4) % products.length;
+  const rotatedProducts = [
+    ...products.slice(startOffset),
+    ...products.slice(0, startOffset),
+  ];
+  const topProducts = rotatedProducts.slice(0, 8);
+  const nearbyLocations = hyderabadLocations
+    .filter((l) => l.slug !== loc.slug)
+    .slice(0, 6);
+
+  const localFaqs = [
+    {
+      q: `How fast is vape delivery in ${loc.name}, Hyderabad?`,
+      a: `VSH Vape Shop Hyderabad dispatches from ${loc.hubTitle} with free express doorstep delivery in ${loc.deliveryTime} across ${loc.keyAreas}.`,
+    },
+    {
+      q: `Which pincodes in ${loc.name} are covered for Cash on Delivery?`,
+      a: `We offer 100% free delivery with Cash on Delivery (COD) and instant UPI across ${loc.name} pincodes ${loc.pincodes.join(", ")}.`,
+    },
+    {
+      q: `Are IQOS TEREA, Elfbar, Lost Mary, and Uwell Caliburn available in ${loc.name}?`,
+      a: `Yes, all ${products.length} QR-verified products—including IQOS TEREA sticks, IQOS ILUMA kits, Elfbar, iGET, Lost Mary, and Uwell Caliburn—are stocked for same-day delivery in ${loc.name}.`,
+    },
+  ];
 
   return (
     <>
@@ -151,11 +176,12 @@ export default async function LocationHubPage({ params }) {
               {topProducts.map((p) => (
                 <li key={p.id}>
                   <Link href={`/products/${p.slug}`} className="vsh-hub-prod-card">
-                    <img
+                    <Image
                       src={p.image}
                       alt={p.alt}
                       width={260}
                       height={260}
+                      unoptimized
                       loading="lazy"
                     />
                     <div>
@@ -168,9 +194,35 @@ export default async function LocationHubPage({ params }) {
               ))}
             </ul>
           </section>
+
+          <section aria-labelledby="hub-faq-heading" className="vsh-hub-faq-sec">
+            <h2 id="hub-faq-heading">
+              Vape Delivery FAQs for <span>{loc.name}</span>
+            </h2>
+            <div className="vsh-hub-faq-grid">
+              {localFaqs.map((item) => (
+                <article key={item.q} className="vsh-hub-faq-card">
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <nav aria-label="Nearby Hyderabad delivery hubs" className="vsh-hub-nearby">
+            <h2>Nearby Hyderabad Vape Delivery Hubs</h2>
+            <div className="vsh-hub-nearby-links">
+              {nearbyLocations.map((near) => (
+                <Link key={near.slug} href={`/locations/${near.slug}`}>
+                  Vape Shop {near.name} ({near.deliveryTime})
+                </Link>
+              ))}
+              <Link href="/locations">All {hyderabadLocations.length} Hyderabad Locations</Link>
+            </div>
+          </nav>
         </div>
 
-        {/* Location Hub + BreadcrumbList JSON-LD */}
+        {/* Location Hub + FAQPage + BreadcrumbList JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -214,6 +266,17 @@ export default async function LocationHubPage({ params }) {
                       item: `https://www.vapeshopshyderabad.com/locations/${loc.slug}`,
                     },
                   ],
+                },
+                {
+                  "@type": "FAQPage",
+                  mainEntity: localFaqs.map((item) => ({
+                    "@type": "Question",
+                    name: item.q,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: item.a,
+                    },
+                  })),
                 },
               ],
             }),
@@ -355,8 +418,61 @@ export default async function LocationHubPage({ params }) {
           color: var(--color-primary);
           font-size: 0.95rem;
         }
+        .vsh-hub-faq-sec {
+          margin-top: 44px;
+        }
+        .vsh-hub-faq-sec h2,
+        .vsh-hub-nearby h2 {
+          font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+          font-weight: 800;
+          margin-bottom: 16px;
+        }
+        .vsh-hub-faq-sec h2 span {
+          color: var(--color-primary);
+        }
+        .vsh-hub-faq-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+        .vsh-hub-faq-card {
+          padding: 18px;
+          border-radius: var(--radius-md);
+          background: #fffaf7;
+          border: 1px solid var(--color-gray);
+        }
+        .vsh-hub-faq-card h3 {
+          font-size: 0.92rem;
+          font-weight: 700;
+          margin-bottom: 8px;
+        }
+        .vsh-hub-faq-card p {
+          font-size: 0.84rem;
+          line-height: 1.6;
+          color: var(--color-text-muted);
+        }
+        .vsh-hub-nearby {
+          margin-top: 36px;
+          padding-top: 24px;
+          border-top: 1px solid var(--color-gray);
+        }
+        .vsh-hub-nearby-links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .vsh-hub-nearby-links a {
+          padding: 8px 14px;
+          border-radius: var(--radius-full);
+          background: #fffaf7;
+          border: 1px solid rgba(166, 113, 21, 0.35);
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: var(--color-dark-gray);
+        }
         @media (max-width: 900px) {
-          .vsh-hub-meta-grid {
+          .vsh-hub-meta-grid,
+          .vsh-hub-faq-grid {
             grid-template-columns: 1fr;
           }
           .vsh-hub-prod-grid {
