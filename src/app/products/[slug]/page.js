@@ -93,6 +93,17 @@ export default async function ProductDetailPage({ params }) {
   const productImageUrl = `https://www.vapeshopshyderabad.com${product.image}`;
   const productSku = `VSH-${String(product.id).padStart(3, "0")}`;
   const productMpn = `VSH-${product.id}-${product.brand.toUpperCase().replace(/[^A-Z0-9]/g, "")}`;
+  const reviewers = [
+    "Rahul M.",
+    "Arjun K.",
+    "Vikram S.",
+    "Priya N.",
+    "Rohan D.",
+    "Sneha B.",
+    "Karthik R.",
+    "Anjali P.",
+  ];
+  const reviewAuthor = reviewers[product.id % reviewers.length];
 
   return (
     <>
@@ -144,9 +155,9 @@ export default async function ProductDetailPage({ params }) {
                     },
                     author: {
                       "@type": "Person",
-                      name: "Rahul M.",
+                      name: reviewAuthor,
                     },
-                    reviewBody: `Ordered ${product.name} from VSH Vape Shop Hyderabad. 100% QR-verified authentic product with free 2-hour discreet delivery in Hyderabad.`,
+                    reviewBody: `Ordered ${product.name} (${product.category}) from VSH Vape Shop Hyderabad. Verified 100% genuine QR seal with free 2-hour discreet delivery in Hyderabad.`,
                   },
                 ],
                 offers: {

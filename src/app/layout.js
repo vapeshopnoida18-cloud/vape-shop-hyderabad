@@ -119,12 +119,6 @@ export default function RootLayout({ children }) {
                   publisher: {
                     "@id": "https://www.vapeshopshyderabad.com/#store",
                   },
-                  potentialAction: {
-                    "@type": "SearchAction",
-                    target:
-                      "https://www.vapeshopshyderabad.com/?q={search_term_string}#featured",
-                    "query-input": "required name=search_term_string",
-                  },
                 },
                 {
                   "@type": "Store",
