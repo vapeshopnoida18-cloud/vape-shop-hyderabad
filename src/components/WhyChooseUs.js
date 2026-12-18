@@ -11,6 +11,7 @@ const trendingQueries = [
   { label: "disposable vapes hyderabad", href: "/#featured" },
   { label: "iqos terea hyderabad", href: "/products/iqos-terea-amber" },
   { label: "iqos iluma hyderabad", href: "/products/iqos-iluma-i-prime-heated-tobacco-kit" },
+  { label: "elfbar trio 40k hyderabad", href: "/products/elfbar-trio-40k-puffs-blueberry-ice" },
   { label: "elfbar bc5000 hyderabad", href: "/products/elfbar-bc5000-disposable-vape-grape-energy" },
   { label: "lost mary hyderabad", href: "/products/lost-mary-mt35000-turbo-pineapple-lime" },
   { label: "iget bar hyderabad", href: "/products/iget-10000-puffs-disposable-pod-device" },

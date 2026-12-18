@@ -4,7 +4,7 @@ import { blogPosts } from "@/data/blogs";
 
 const BASE_URL = "https://www.vapeshopshyderabad.com";
 
-const LAST_MOD = new Date("2026-12-14");
+const LAST_MOD = new Date("2026-12-18");
 
 export default function sitemap() {
   const homeRoute = [

@@ -28,6 +28,7 @@ export const metadata = {
     "vaping hyderabad",
     "VSH vape shop",
     "elfbar hyderabad",
+    "elfbar trio 40k hyderabad",
     "elfbar ice king 40k hyderabad",
     "iget vape hyderabad",
     "iget move b50000 hyderabad",
